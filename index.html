@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Waste Less. Spend Less. — practical family habits, challenges and tools to reduce waste and save money.">
+<title>Waste Less. Spend Less. — Family Savings Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: sticky glass header, deep-pine hero with an animated money jar, light sections with tactile cards, a coach-office band, plans, pine footer. */
+:root{
+--bg:#F3F8EF;--bg2:#E6F1DF;--surface:#FFFFFF;--ink:#14302A;--muted:#52665D;--line:#D3E3CE;
+--head:#14403A;--leaf:#2E9E5B;--sprout:#9BD770;--sun:#FFD25A;--sun-d:#DDAE2C;--coral:#EE6F57;--sky:#CDE8F0;--kt:#1F6B3A;
+--on-sun:#14403A;--hdr:#FFFFFF;--btn2:#E4EFDF;--btn2-d:#C5D8BF;--btn2-ink:#14403A;--chip:#ECF5E7;
+--hero1:#11403A;--hero2:#217060;--on-hero:#F1FAF2;--on-hero2:#CDE6D6;--ic1:#FFF1C2;--ic2:#D9F0CC;--ic3:#D3EBF5;
+--shadow:0 16px 34px -18px rgba(20,64,58,.45);--ring:#2E9E5B;--ring-a:rgba(46,158,91,.25);
+--warn:#FFF3C9;--warn-line:#EBCB5C;--warn-ink:#5A4300;
+--f-d:'Fredoka','Baloo 2','Arial Rounded MT Bold',ui-rounded,'Nunito',system-ui,sans-serif;
+--f-b:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#0B1916;--bg2:#0F221E;--surface:#142A25;--ink:#E6F3EA;--muted:#9DB8AC;--line:#25443C;
+--head:#CDEFB4;--kt:#BDE79A;--hdr:#0E201C;--btn2:#1E3A33;--btn2-d:#0F211C;--btn2-ink:#D8F0DF;--chip:#1A3630;
+--hero1:#082521;--hero2:#124A40;--shadow:0 16px 34px -18px rgba(0,0,0,.75);--ring:#9BD770;--ring-a:rgba(155,215,112,.28);
+--warn:#3A3212;--warn-line:#7A6A22;--warn-ink:#F4E6A8;--ic1:#3A3414;--ic2:#1D3A2C;--ic3:#173540;color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#0B1916;--bg2:#0F221E;--surface:#142A25;--ink:#E6F3EA;--muted:#9DB8AC;--line:#25443C;
+--head:#CDEFB4;--kt:#BDE79A;--hdr:#0E201C;--btn2:#1E3A33;--btn2-d:#0F211C;--btn2-ink:#D8F0DF;--chip:#1A3630;
+--hero1:#082521;--hero2:#124A40;--shadow:0 16px 34px -18px rgba(0,0,0,.75);--ring:#9BD770;--ring-a:rgba(155,215,112,.28);
+--warn:#3A3212;--warn-line:#7A6A22;--warn-ink:#F4E6A8;--ic1:#3A3414;--ic2:#1D3A2C;--ic3:#173540;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--hdr)}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-d);color:var(--head);margin:0;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.4vw,2.6rem);line-height:1.1;letter-spacing:-.01em}
+h3{font-size:1.28rem;line-height:1.25}
+p{margin:0 0 .7em}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.small{font-size:.92rem;color:var(--muted)}.note{font-size:.86rem;color:var(--muted)}.kicker{font:600 .92rem var(--f-d);color:var(--kt);margin-bottom:2px}.co-t{font-family:var(--f-d);font-weight:600}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:8px}
+
+/* header */
+.top{position:relative;z-index:50;background:var(--hdr);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s,background .3s}
+.top .wrap{max-width:1320px}.top .bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-block:10px}
+.top.sc{box-shadow:0 10px 30px -18px rgba(8,37,33,.55);border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.3rem/1 var(--f-d);color:var(--head);letter-spacing:-.01em;white-space:nowrap}
+.brand i{font-style:normal;color:var(--leaf)}
+.brand svg{width:36px;height:36px;flex:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.brand:hover svg{transform:rotate(-12deg) scale(1.08)}
+.top nav{display:flex;gap:4px;margin-inline:auto;flex-wrap:wrap}
+.top nav a{white-space:nowrap;position:relative;text-decoration:none;font:600 .98rem var(--f-d);color:var(--muted);padding:8px 12px;border-radius:12px;transition:color .2s,background .2s}
+.top nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:3px;background:var(--sprout);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.3,1,.4,1)}
+.top nav a:hover,.top nav a[aria-current=true]{color:var(--head)}.top nav a:hover::after,.top nav a[aria-current=true]::after{transform:scaleX(1)}
+.tools-r{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{background:transparent;color:var(--muted);border:0;padding:7px 14px;font:600 .88rem var(--f-d);cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed=true]{background:var(--sun);color:var(--on-sun)}
+@media(min-width:1021px){.top{position:sticky;top:env(safe-area-inset-top,0px)}.top .bar{flex-wrap:nowrap}.tools-r{margin-left:0}.top nav{justify-content:center;min-width:0}html{scroll-padding-top:84px}}
+@media(max-width:1020px){.top nav{order:3;width:100%;margin:0 -4px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.top nav a{white-space:nowrap}.top nav::-webkit-scrollbar{display:none}}
+
+/* buttons */
+.btn{--b:var(--btn2);--bd:var(--btn2-d);--bi:var(--btn2-ink);font:600 1rem/1.1 var(--f-d);letter-spacing:.01em;border:0;border-radius:16px;padding:14px 22px;background:var(--b);color:var(--bi);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 0 var(--bd);transition:transform .15s,box-shadow .15s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--bd)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.btn.primary{--b:var(--sun);--bd:var(--sun-d);--bi:var(--on-sun)}
+.btn.ghost{--b:transparent;--bd:transparent;--bi:var(--on-hero);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn.sm{white-space:nowrap;padding:8px 16px;font-size:.9rem;border-radius:12px;box-shadow:0 3px 0 var(--bd)}
+.btn.block{width:100%}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite 1.8s}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--on-hero);background:radial-gradient(900px 420px at 88% -10%,rgba(155,215,112,.28),transparent 60%),linear-gradient(135deg,var(--hero1),var(--hero2))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center;padding-block:54px 84px}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;pointer-events:none;animation:drift 14s ease-in-out infinite}
+.blob.a{width:340px;height:340px;background:#2f9e7a;left:-90px;top:-80px}.blob.b{width:260px;height:260px;background:#d7b83a;right:12%;bottom:-120px;opacity:.3;animation-delay:-6s}
+.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:var(--on-hero);padding:7px 14px;border-radius:99px;font:600 .92rem var(--f-d);backdrop-filter:blur(4px)}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sprout);box-shadow:0 0 0 0 rgba(155,215,112,.7);animation:ping 2.2s infinite}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.7rem);line-height:1.02;letter-spacing:-.02em;color:#fff;margin:18px 0 16px;font-weight:700}
+.hero h1 .ln{display:block;animation:up .8s cubic-bezier(.2,.9,.3,1) both}.hero h1 .ln+.ln{animation-delay:.12s;color:var(--sun)}
+.hero p.lead{max-width:34rem;font-size:1.18rem;color:var(--on-hero2);animation:up .8s .22s cubic-bezier(.2,.9,.3,1) both}
+.hero .actions{animation:up .8s .32s cubic-bezier(.2,.9,.3,1) both}
+.chips{display:flex;gap:8px 18px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;color:var(--on-hero2);font-size:.95rem;animation:up .8s .42s cubic-bezier(.2,.9,.3,1) both}
+.chips li{display:flex;align-items:center;gap:7px}.chips svg{width:18px;height:18px;color:var(--sprout)}
+.hero-art{width:100%;max-width:470px;justify-self:center;overflow:visible;filter:drop-shadow(0 24px 30px rgba(0,0,0,.28));animation:up 1s .15s cubic-bezier(.2,.9,.3,1) both}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px;display:block;color:var(--bg)}
+.h-sprout{transform-origin:222px 262px;animation:sway 5s ease-in-out infinite}
+.h-leaf{transform-box:fill-box;transform-origin:0% 100%;animation:leaf 3.6s ease-in-out infinite}
+.h-coin{transform-box:fill-box;transform-origin:center;animation:coinfall 4.2s cubic-bezier(.5,0,.8,.6) infinite;opacity:0}
+.h-float{animation:floaty 5s ease-in-out infinite}
+.h-tw{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 76px}.hero-art{max-width:300px;order:-1;margin-bottom:-6px}}
+
+/* ticker */
+.ticker{overflow:hidden;background:var(--surface);border-bottom:1px solid var(--line)}
+.ticker .track{display:flex;gap:0;width:max-content;animation:marq 42s linear infinite}.ticker:hover .track{animation-play-state:paused}
+.ticker span{display:flex;align-items:center;gap:12px;padding:12px 18px;font:600 .98rem var(--f-d);color:var(--muted);white-space:nowrap}
+.ticker span::before{content:"";width:10px;height:10px;background:var(--sprout);border-radius:50% 0 50% 0;transform:rotate(-20deg)}
+
+/* sections */
+.sec{padding-block:50px;position:relative}.sec.alt{background:var(--bg2)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;margin:0 0 24px}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--f-d);color:var(--kt);background:var(--chip);padding:5px 13px 5px 10px;border-radius:99px;margin-bottom:10px}
+.kick::before{content:"";width:9px;height:9px;border-radius:50% 0 50% 0;background:var(--leaf);transform:rotate(-20deg)}
+.shead h2::after{content:"";display:block;width:64px;height:7px;margin-top:12px;border-radius:9px;background:var(--sprout);transform-origin:left;transform:scaleX(1);transition:transform .8s .2s cubic-bezier(.2,.9,.3,1)}
+.anim .shead.rv:not(.in) h2::after{transform:scaleX(0)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+#gamesBody{align-items:start}.card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 26px -20px rgba(20,64,58,.55);min-width:0}
+.lift{transition:translate .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}.lift:hover{translate:0 -5px;box-shadow:var(--shadow)}
+.ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px;background:var(--chip)}.ic svg{width:30px;height:30px}
+.big{font:700 2.1rem/1.05 var(--f-d);color:var(--head);letter-spacing:-.01em;margin:2px 0 6px}
+.hl .card:nth-child(1) .ic{background:var(--ic1)}.hl .card:nth-child(2) .ic{background:var(--ic2)}.hl .card:nth-child(3) .ic{background:var(--ic3)}
+
+/* reveal */
+.anim .rv{opacity:.4;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--i,0)*90ms)}
+.anim .rv.in{opacity:1;transform:none}.anim .rv.lift{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1),translate .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s,0s}
+
+/* forms */
+label{display:block;font:600 .95rem var(--f-d);margin:14px 0 6px;color:var(--head)}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--ring);box-shadow:0 0 0 4px var(--ring-a)}
+input[type=checkbox],input[type=radio]{width:auto}
+.result{background:var(--chip);border-radius:16px;padding:14px 16px;margin-top:14px;font:600 1.05rem var(--f-d);color:var(--head)}
+.result b{font-variant-numeric:tabular-nums}
+.tick{animation:tick .5s cubic-bezier(.3,1.6,.5,1)}
+.list{list-style:none;padding:0;margin:12px 0 0;font-size:.95rem}.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);animation:slidein .45s cubic-bezier(.2,.9,.3,1) both}
+.list li span{min-width:0;overflow-wrap:anywhere}
+.rm{border:0;background:var(--btn2);color:var(--btn2-ink);border-radius:10px;padding:4px 10px;font:600 .8rem var(--f-d);cursor:pointer;flex:none}
+.progress{height:14px;background:var(--chip);border-radius:20px;overflow:hidden;margin:12px 0;position:relative}
+.progress span{display:block;height:100%;border-radius:20px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 10px,transparent 10px 20px),linear-gradient(90deg,var(--sprout),var(--leaf));background-size:28px 28px,100% 100%;width:0;transition:width .7s cubic-bezier(.2,.9,.3,1);animation:stripes 1.2s linear infinite}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;margin:0;border-bottom:1px dashed var(--line);cursor:pointer;font:400 1.0625rem/1.5 var(--f-b);color:var(--ink)}
+.task input{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;border-radius:9px;border:2.5px solid var(--leaf);background:var(--surface);margin:2px 0 0;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.task input::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1);margin-top:-2px}
+.task input:checked{background:var(--leaf)}.task input:checked::after{transform:rotate(45deg) scale(1)}.task input.pop{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.task>span{transition:color .3s}.task.done>span{color:var(--muted)}.task.done .tx{text-decoration:line-through}
+#tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:28px}
+.row{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:220px}
+
+/* games */
+.jarcard{display:grid;grid-template-columns:104px 1fr;gap:6px 16px;align-items:center}
+.jarsvg{width:104px;height:auto}
+.jfill{transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+.wavep{animation:wave 3s linear infinite}
+.jarcard.bump .jarsvg{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}
+.act{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:11px 14px;margin:7px 0;font:600 1rem var(--f-b);cursor:pointer;color:var(--ink);transition:transform .15s,border-color .2s,background .2s}
+.act:hover{border-color:var(--leaf);transform:translateX(3px)}.act:active{transform:scale(.98);background:var(--chip)}
+.act b{margin-left:auto;font-family:var(--f-d);color:var(--kt);background:var(--chip);padding:2px 10px;border-radius:99px}
+.act .e{font-size:1.3em;width:1.6em;text-align:center}
+.kids .act{font-size:1.15rem;padding:16px 16px}.kids .big{font-size:2.7rem}.kids .act .e{font-size:1.7em}
+.row2{display:flex;gap:12px}.row2>*{flex:1;min-width:0}
+.pop{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.nwq{font:600 1.5rem/1.25 var(--f-d);color:var(--head);margin:12px 0;min-height:2.5em}
+
+/* coach band */
+.coachband{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.coachgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.coachstage{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1.5px solid var(--line);background:#DCEBE4;min-width:0}
+.coachstage>svg{display:block;width:100%;height:auto}
+.playbig{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;z-index:2}
+.playbig:hover{transform:translateX(-50%) translateY(-2px)}.playbig:active{transform:translateX(-50%) translateY(3px)}
+@media(max-width:1100px){.playbig{position:relative;left:auto;bottom:auto;transform:none;display:flex;width:calc(100% - 28px);max-width:420px;margin:14px auto}.playbig:hover{transform:translateY(-2px)}.playbig:active{transform:translateY(3px)}.coachstage{padding-bottom:0}}
+.steps6{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+.steps6 li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);padding:6px 12px 6px 7px;border-radius:99px;font:600 .9rem var(--f-d);color:var(--head)}
+.steps6 li b{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--on-sun);display:grid;place-items:center;font-size:.8rem}
+@media(max-width:860px){.coachgrid{grid-template-columns:1fr}}
+
+/* scene (shared by page + lesson) */
+.co-breathe{animation:breathe 3.6s ease-in-out infinite}
+.co-blink{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+.co-cloud{animation:cloud 26s linear infinite}
+.co-glow{transform-box:fill-box;transform-origin:center;animation:glow 4s ease-in-out infinite}
+.co-curt{transform-origin:0 0;animation:curt 6s ease-in-out infinite}
+.co-sec{transform-box:view-box;transform-origin:0 0;animation:spin 60s linear infinite}
+.co-steam{animation:steam 3s ease-in-out infinite}.co-steam.b{animation-delay:1.4s}
+.co-plant{transform-origin:84px 246px;animation:sway2 5s ease-in-out infinite}
+.co-bd.in{animation:boardin .5s cubic-bezier(.2,.9,.3,1)}
+.co-arm{transform-origin:318px 214px;transition:transform .5s cubic-bezier(.3,1.4,.5,1);animation:gest 4.4s ease-in-out infinite}
+.co-arm.pt{animation:none;transform:rotate(-14deg)}
+.co-m-o{opacity:0;transition:opacity .06s}.mo .co-m-o{opacity:1}.mo .co-m-c{opacity:0}
+.co-bubble{transform-origin:200px 150px;animation:bubble 6s ease-in-out infinite}
+.dotp{transform-box:fill-box;transform-origin:center;animation:dotp 6s ease-in-out infinite;animation-delay:calc(var(--i)*.9s)}
+.bt{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s ease,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.bt.gr{transform:scaleY(0);transform-origin:50% 100%}.bt.dr{transform:translateY(-80px)}
+.bt.on{opacity:1;transform:none}
+.paused :is(.co-breathe,.co-blink,.co-cloud,.co-glow,.co-curt,.co-sec,.co-steam,.co-plant,.co-arm,.dotp,.co-bubble){animation-play-state:paused!important}
+
+/* plans */
+.plan{position:relative;display:flex;flex-direction:column}
+.plan .pillt{align-self:flex-start;background:var(--chip);color:var(--kt);padding:4px 12px;border-radius:99px;font:600 .85rem var(--f-d)}
+.price{font:700 2.5rem/1 var(--f-d);color:var(--head);margin:12px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tax{font-size:.86rem;color:var(--muted);margin-bottom:6px;min-height:1.4em}
+.plan ul{padding-left:0;list-style:none;margin:10px 0 16px;flex:1}.plan li{display:flex;gap:10px;margin:8px 0}
+.plan li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.featured{border-color:var(--sprout);box-shadow:0 0 0 3px rgba(155,215,112,.35),var(--shadow)}
+.badge{position:absolute;top:-14px;right:18px;background:var(--coral);color:#fff;font:600 .82rem var(--f-d);padding:5px 13px;border-radius:99px;box-shadow:0 4px 0 #C2523D}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:6px 15px;font:600 .9rem var(--f-d);cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--head);color:var(--surface)}
+.owner{margin-top:22px;border:1.5px dashed var(--line);border-radius:20px;background:var(--surface)}
+.owner summary{cursor:pointer;padding:16px 20px;font:600 1.02rem var(--f-d);color:var(--head);list-style:none;display:flex;align-items:center;gap:10px}
+.owner summary::before{content:"";width:9px;height:9px;border-right:3px solid var(--leaf);border-bottom:3px solid var(--leaf);transform:rotate(-45deg);transition:transform .25s}.owner[open] summary::before{transform:rotate(45deg)}
+.owner .in2{padding:0 20px 20px}
+.ablead{font:500 clamp(1.15rem,2.4vw,1.45rem)/1.5 var(--f-d);color:var(--head);max-width:52ch;margin:0 0 22px!important}.abcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 28px}.abcols h3{margin:0 0 8px}.abfun{background:var(--chip);border-radius:20px;padding:18px 20px 10px}.ab ul{padding-left:0;list-style:none;margin:0}.ab li{margin:0 0 12px;padding-left:34px;position:relative}
+.ab li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50% 0 50% 0;background:var(--sprout);transform:rotate(-20deg)}
+.ab p{max-width:68ch}.abcols p{margin:0}
+.callout{background:var(--chip);border-radius:22px;padding:18px 20px;margin-top:20px;font:600 1.1rem/1.45 var(--f-d);color:var(--head)}
+
+/* footer */
+footer{background:var(--hero1);color:var(--on-hero2);padding:46px 0 40px;position:relative;margin-top:0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{font:600 1.3rem var(--f-d);color:#fff}footer a{color:#fff}footer .small{color:var(--on-hero2)}
+
+/* toast, fx */
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translate(-50%,30px);background:var(--head);color:var(--surface);padding:13px 22px;border-radius:16px;font:600 .96rem var(--f-d);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);z-index:100;pointer-events:none;text-align:center;max-width:92vw;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}#toast.show{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}dialog>.fx2{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.bp{pointer-events:none;position:fixed;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);animation:bp .9s cubic-bezier(.15,.8,.3,1) forwards}
+.cf{pointer-events:none;position:fixed;top:-16px;width:9px;height:15px;border-radius:2px;background:var(--c);animation:cf var(--t) cubic-bezier(.3,.2,.5,1) forwards}
+
+/* dialog */
+dialog{border:0;border-radius:28px;padding:0;max-width:min(580px,94vw);width:100%;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);color:var(--ink);background:var(--surface);max-height:94vh;max-height:94dvh}
+dialog.wide{max-width:min(940px,96vw)}
+dialog[open]{animation:dlgin .35s cubic-bezier(.2,.9,.3,1.15)}
+dialog::backdrop{background:rgba(6,22,19,.74);backdrop-filter:blur(4px)}
+.dl{padding:24px;position:relative}
+.x{position:absolute;right:12px;top:10px;width:40px;height:40px;border-radius:50%;background:var(--chip);border:0;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--head);z-index:3;transition:transform .2s}.x:hover{transform:rotate(90deg)}
+.sum{background:var(--chip);border-radius:16px;padding:12px 16px;margin:14px 0}.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .tot{font:600 1.15rem var(--f-d);border-top:1.5px dashed var(--line);margin-top:6px;padding-top:9px;color:var(--head)}
+.pm{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:11px 14px;margin:7px 0;cursor:pointer;font:600 1rem var(--f-b);color:var(--ink);transition:border-color .2s,background .2s}
+.pm input{width:auto;accent-color:var(--leaf)}.pm:has(input:checked){border-color:var(--leaf);background:var(--chip)}
+.demo{background:var(--warn);border:1.5px solid var(--warn-line);color:var(--warn-ink);border-radius:14px;padding:10px 14px;font-size:.9rem;margin:12px 0}
+
+/* lesson */
+.ls-head{display:flex;align-items:center;gap:12px;margin:0 38px 14px 0}
+.ls-av{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;background:#DCEBE4;box-shadow:0 0 0 3px var(--sprout)}.ls-av svg,.ls-av img{width:100%;height:100%;display:block;object-fit:cover}
+.ls-head h3{font-size:1.2rem}.ls-head .small{margin:0}
+.stage{position:relative;aspect-ratio:16/9;width:min(100%,max(260px,calc((94vh - 470px)*1.7778)));width:min(100%,max(260px,calc((94dvh - 470px)*1.7778)));margin-inline:auto;border-radius:20px;overflow:hidden;background:#DCEBE4;box-shadow:0 14px 30px -16px rgba(0,0,0,.55)}.stage>svg{width:100%;height:100%;display:block}
+.stage video{width:100%;height:100%;display:block;background:#000}
+.capbox{margin-top:14px;border-radius:18px;background:var(--chip);padding:14px 18px;min-height:calc(1.5em*3 + 28px);font-size:1.16rem;line-height:1.5;display:flex;align-items:center}
+.capbox p{margin:0}
+.capbox .w{color:var(--muted);opacity:.62;transition:color .15s,opacity .15s}.capbox .w.on{color:var(--ink);opacity:1}.capbox .w.cur{background:var(--sun);color:var(--on-sun);opacity:1;border-radius:7px;box-shadow:0 0 0 3px var(--sun)}
+.stepn{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:14px;font:600 1rem var(--f-d);color:var(--head)}.stepn span:last-child{color:var(--muted);font-weight:500;font-size:.92rem}
+.segs{display:flex;gap:6px;margin:6px 0 4px}
+.sg{flex:1;height:24px;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
+.sg i{display:block;width:100%;height:9px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.sg i b{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,var(--sprout),var(--leaf))}
+.sg.cur i{box-shadow:0 0 0 2px var(--ring-a)}
+.sg.lk i{background:repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px)}
+.ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+.cb{min-width:48px;height:48px;border-radius:50%;border:0;background:var(--btn2);color:var(--btn2-ink);cursor:pointer;display:inline-grid;place-items:center;font:600 .95rem var(--f-d);box-shadow:0 3px 0 var(--btn2-d);transition:transform .15s}
+.cb svg{width:22px;height:22px}.cb:hover{transform:translateY(-2px)}.cb:active{transform:translateY(2px)}
+.cb.pl{width:60px;height:60px;background:var(--sun);color:var(--on-sun);box-shadow:0 4px 0 var(--sun-d)}.cb.pl svg{width:28px;height:28px}
+.cb.txt{border-radius:99px;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
+.cb[aria-pressed=true]{background:var(--head);color:var(--surface)}
+.cb[disabled]{opacity:.45;cursor:not-allowed}
+.lock{position:absolute;inset:0;background:rgba(10,40,35,.93);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;animation:fade .4s both}
+.lock svg{width:44px;height:44px;color:var(--sun)}.lock strong{font:600 1.35rem var(--f-d)}.lock .actions{justify-content:center;margin-top:4px}
+.tr{margin-top:14px;padding:0;list-style:none;display:grid;gap:8px}.tr li{background:var(--chip);border-radius:14px;padding:10px 14px}.tr b{font-family:var(--f-d);color:var(--head)}
+@media(min-width:940px){.capbox{min-height:calc(1.5em*2 + 28px)}}
+@media(max-width:620px){.dl{padding:16px}.capbox{font-size:1.02rem;min-height:calc(1.5em*5 + 28px);padding:12px 14px}.cb.txt{padding:0 12px}.jarcard{grid-template-columns:84px 1fr}.jarsvg{width:84px}}
+
+/* keyframes */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes ping{70%,100%{box-shadow:0 0 0 12px rgba(155,215,112,0)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,26px)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes leaf{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(5deg) scale(1.05)}}
+@keyframes coinfall{0%{opacity:0;transform:translateY(0) rotate(0)}8%{opacity:1}55%{opacity:1;transform:translateY(205px) rotate(220deg)}62%,100%{opacity:0;transform:translateY(222px) rotate(260deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes twinkle{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@keyframes tick{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes slidein{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes stripes{to{background-position:28px 0,0 0}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-3deg)}100%{transform:scale(1)}}
+@keyframes wave{to{transform:translateX(-60px)}}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(1.8px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes cloud{from{transform:translateX(-40px)}to{transform:translateX(190px)}}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.7;transform:scale(1.15)}}
+@keyframes curt{0%,100%{transform:skewX(0)}50%{transform:skewX(-2.4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes sway2{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes boardin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gest{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes bubble{0%,6%{opacity:0;transform:scale(.6)}12%,82%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.9)}}
+@keyframes dotp{0%,100%{transform:scale(1)}8%,16%{transform:scale(1.3)}}
+@keyframes dlgin{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--w),110vh) rotate(var(--r));opacity:.9}}
+/* ===== Game Room ===== */
+.gr{scroll-margin-top:12px}
+.gr-lead{max-width:64ch;color:var(--muted);margin:-8px 0 18px;font-size:1.08rem}
+.gr-top{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1.5px solid var(--line);border-radius:26px;padding:16px 20px;margin-bottom:20px;box-shadow:0 10px 26px -22px rgba(20,64,58,.6)}
+.gr-lv{display:flex;align-items:center;gap:14px;flex:1 1 300px;min-width:0}.gr-lv>div{flex:1;min-width:0}.gr-lv h3{margin:0}
+.gr-lv .em{font-size:2.6rem;line-height:1;display:inline-block;animation:floaty 3s ease-in-out infinite}
+.gr-bar{height:14px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:8px}
+.gr-bar i{display:block;height:100%;width:var(--w,0%);border-radius:99px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0 10px,transparent 10px 20px),linear-gradient(90deg,var(--sprout),var(--sun));background-size:28px 28px,100% 100%;transform-origin:left;animation:stripes 1.2s linear infinite}.gr-top.enter .gr-bar i{animation:grow 1s .2s cubic-bezier(.2,.9,.3,1) both,stripes 1.2s linear infinite}
+.gr-tools{display:flex;gap:8px;flex-wrap:wrap}
+.gr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:900px){.gr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gt{--ga:#6CC070;position:relative;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:20px 20px 18px;border-radius:28px;overflow:hidden;min-height:236px;border:2px solid var(--line);background:var(--surface);background:color-mix(in srgb,var(--ga) 15%,var(--surface));border-color:color-mix(in srgb,var(--ga) 45%,var(--line));box-shadow:0 7px 0 color-mix(in srgb,var(--ga) 38%,transparent),0 18px 30px -22px rgba(0,0,0,.5);transition:translate .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}.gr-tiles.enter .gt{animation:up .6s calc(var(--i)*70ms) cubic-bezier(.2,.9,.3,1) both}
+.gt::before{content:"";position:absolute;right:-44px;top:-44px;width:160px;height:160px;border-radius:50%;background:var(--ga);opacity:.3}
+.gt:hover{translate:0 -6px;box-shadow:0 13px 0 color-mix(in srgb,var(--ga) 38%,transparent),0 24px 34px -22px rgba(0,0,0,.55)}.gt:active{translate:0 3px;box-shadow:0 3px 0 color-mix(in srgb,var(--ga) 38%,transparent)}
+.gt .ge{font-size:3.6rem;line-height:1;display:inline-block;position:relative;align-self:flex-start;animation:floaty 3.2s var(--ph) ease-in-out infinite;transform-origin:50% 80%}
+.gt:hover .ge{animation:wig .7s ease-in-out infinite}
+.gt .gtt{font:600 1.38rem/1.15 var(--f-d);color:var(--head);position:relative}
+.gt .gtd{font-size:.97rem;line-height:1.4;color:var(--muted);position:relative}
+.gt .gmeta{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px;position:relative;flex-wrap:wrap}
+.gt .gage{font:600 .82rem var(--f-d);color:var(--muted);background:var(--chip);border-radius:99px;padding:2px 10px}
+.gt .go{align-self:flex-start;background:var(--ga);color:#10302A;font:600 1rem var(--f-d);padding:8px 18px;border-radius:99px;position:relative;box-shadow:0 3px 0 color-mix(in srgb,var(--ga) 55%,#000)}
+.gstars{display:inline-flex;gap:1px}.gstars span{color:var(--line);color:color-mix(in srgb,var(--muted) 42%,transparent);font-size:1.3rem;line-height:1}.gstars span.on{color:#F2B21B;text-shadow:0 0 10px rgba(255,210,90,.7)}
+.gp{background:var(--surface);border:1.5px solid var(--line);border-radius:30px;padding:20px;box-shadow:var(--shadow)}.gp.enter{animation:fade .35s both}
+.gp-head{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:16px}.gp-head h3{flex:1;min-width:150px;margin:0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--head);border-radius:99px;padding:6px 14px;font:600 1rem var(--f-d)}.chip b{font-variant-numeric:tabular-nums;min-width:1.2em;text-align:center}
+.say{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:var(--chip);cursor:pointer;font-size:1.05rem;display:grid;place-items:center;transition:transform .15s}.say:hover{transform:scale(1.12)}.say:active{transform:scale(.92)}
+.sd-prog{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:2px 0 8px}
+.sd-prog i{width:15px;height:15px;border-radius:50%;background:var(--chip);border:2px solid var(--line);transition:background .3s,transform .3s}
+.sd-prog i.ok{background:var(--leaf);border-color:var(--leaf);transform:scale(1.1)}.sd-prog i.no{background:var(--coral);border-color:var(--coral)}.sd-prog i.cur{border-color:var(--sun-d);background:var(--sun);animation:ping 1.4s infinite}
+.sd,.pr,.mm,.sw,.cc{max-width:680px;margin-inline:auto}
+.sd-hint{text-align:center;margin:0}
+.sd-stage{position:relative;min-height:220px;display:grid;place-items:center;padding:8px 0}
+.sd-item{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--surface);border:3px solid var(--line);border-radius:30px;padding:18px 34px 16px;text-align:center;box-shadow:0 16px 30px -16px rgba(0,0,0,.5);animation:pop .5s cubic-bezier(.3,1.6,.5,1),bob 2.8s .5s ease-in-out infinite;z-index:3;max-width:100%}
+.sd-item .e{font-size:4.8rem;line-height:1.1;display:block}.sd-item .n{font:600 1.35rem/1.2 var(--f-d);color:var(--head);display:block;margin-top:2px}
+.sd-item.drag{cursor:grabbing;scale:1.08;box-shadow:0 28px 40px -18px rgba(0,0,0,.6);z-index:20}
+.sd-item.shake{animation:shake .45s both}
+.sd-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.sd-bin{--bc:#6FB8EA;border:0;border-radius:24px 24px 16px 16px;background:var(--bc);color:#10302A;padding:14px 6px 12px;cursor:pointer;font:600 1rem/1.15 var(--f-d);display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 color-mix(in srgb,var(--bc) 55%,#000);transition:transform .18s cubic-bezier(.3,1.6,.5,1);min-width:0}
+.sd-bin .bi{font-size:2.4rem;line-height:1;transition:transform .3s}
+.sd-bin:hover{transform:translateY(-3px)}.sd-bin:active{transform:translateY(3px)}
+.sd-bin.hot{transform:translateY(-10px) scale(1.06)}.sd-bin.hot .bi{transform:rotate(-14deg) scale(1.25)}
+.sd-bin.chomp{animation:chomp .5s}.sd-bin.nope{animation:shake .45s;outline:4px solid var(--coral);outline-offset:2px}.sd-bin.hint{animation:glowp .7s 3}
+.result.good{background:#DDF3D2;color:#14502B}.result.bad{background:#FFE3DC;color:#7A2A1B}
+:root[data-theme=dark] .result.good{background:#1D4A33;color:#D7F5C3}:root[data-theme=dark] .result.bad{background:#4B2820;color:#FFD9CF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .result.good{background:#1D4A33;color:#D7F5C3}:root:not([data-theme=light]) .result.bad{background:#4B2820;color:#FFD9CF}}
+.sd-fb{text-align:center;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+/* coin catcher */
+.cc-hud{display:flex;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.cc-wrap{position:relative;width:min(100%,380px);margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 16px 34px -18px rgba(0,0,0,.55);border:3px solid var(--head);touch-action:none;background:#8ED4F5}
+.cc-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;touch-action:none;cursor:ew-resize}
+.cc-over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;background:rgba(10,40,34,.62);backdrop-filter:blur(3px);color:#fff;animation:fade .3s both}.cc-over p{margin:0 0 8px}.cc-over .small{color:#d6ebe0}
+.cc-big{font-size:3.4rem;line-height:1.1;animation:floaty 2.2s ease-in-out infinite}
+.cc-pad{display:flex;gap:16px;justify-content:center;margin:14px 0 6px}.cc-pad .btn{min-width:84px;font-size:1.3rem;touch-action:none;user-select:none}
+.cc-key{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font:600 .95rem var(--f-d);color:var(--muted);margin:6px 0 0}
+/* coins */
+.cn{--s:64px;--c:#D3D9DD;--bd:#98A3AA;appearance:none;width:var(--s);height:var(--s);border-radius:50%;border:3px solid var(--bd);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8),rgba(255,255,255,0) 42%),var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 5px 0 var(--bd);display:grid;place-items:center;font:700 calc(var(--s)*.27)/1 var(--f-d);color:#2B3A36;flex:none;cursor:pointer;padding:0;transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
+.cn:hover{transform:translateY(-4px) rotate(-6deg)}.cn:active{transform:translateY(2px) scale(.94)}
+.cn.c1{--s:54px;--c:#D79A6A;--bd:#A8693B}.cn.c5{--s:58px}.cn.c10{--s:52px}.cn.c25{--s:64px}.cn.c100{--s:72px;--c:#F4CB4F;--bd:#C79A18}
+.cn.c200{--s:78px;--bd:#B08A18;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7),rgba(255,255,255,0) 30%),radial-gradient(circle,#F4CB4F 0 54%,#D3D9DD 56%)}
+.cn.mini{--s:46px}
+.pr-item{position:relative;display:flex;align-items:center;gap:16px;justify-content:center;background:var(--chip);border-radius:24px;padding:14px 56px 14px 18px;margin-bottom:12px}
+.pr-item .pe{font-size:4rem;line-height:1;display:inline-block}.pr-item .hop{animation:hop .7s}
+.pr-ask{margin:0;font:600 1.15rem var(--f-d);color:var(--head)}
+.pr-tag{display:inline-block;margin-top:4px;background:var(--sun);color:var(--on-sun);font:700 2rem/1 var(--f-d);padding:8px 18px 8px 24px;border-radius:12px 99px 99px 12px;position:relative;box-shadow:0 4px 0 var(--sun-d);font-variant-numeric:tabular-nums}
+.pr-tag::before{content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--chip)}
+.pr-bar{height:14px;border-radius:99px;background:var(--chip);overflow:hidden;border:2px solid var(--line)}.pr-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sprout),var(--leaf));border-radius:99px;transition:width .4s cubic-bezier(.2,.9,.3,1)}.pr-bar.over i{background:var(--coral)}
+.pr-tot{text-align:center;font:600 1.1rem var(--f-d);color:var(--head);margin:10px 0}.pr-tot.over{color:#C2412B;animation:shake .4s}
+:root[data-theme=dark] .pr-tot.over{color:#FF9B88}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pr-tot.over{color:#FF9B88}}
+.pr-tray{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:68px;padding:10px;border:3px dashed var(--line);border-radius:22px;background:var(--bg2)}
+.pr-coins{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin-top:16px;padding-bottom:6px}
+/* memory */
+.mm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mc{appearance:none;border:0;background:none;color:var(--ink);padding:0;aspect-ratio:3/4;perspective:700px;cursor:pointer;font:inherit;min-width:0}.gp.enter .mc{animation:up .5s calc(var(--i)*40ms) both}
+.mc:disabled{color:var(--ink);opacity:1;cursor:default}.mc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.mc.open .mc-in{transform:rotateY(180deg)}
+.mc-b,.mc-f{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--head)}
+.mc-b{background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 8px,transparent 8px 16px),linear-gradient(160deg,var(--leaf),#1F6B3A);font-size:2rem;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.mc:hover:not(.open) .mc-in{transform:translateY(-4px) rotate(-2deg)}
+.mc-f{transform:rotateY(180deg);background:var(--surface);padding:4px;text-align:center}.mc-f.e{font-size:clamp(2.2rem,8vw,3.2rem)}.mc-f.w{font:600 clamp(.95rem,3.4vw,1.3rem)/1.1 var(--f-d);color:var(--head);background:var(--ic1);overflow-wrap:anywhere}
+.mc.done .mc-f{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(46,158,91,.35)}.mc.done .mc-in{animation:matchp .6s}
+/* swipe */
+.sw-deck{position:relative;width:min(100%,340px);height:300px;margin:6px auto 14px}
+.sw-card{position:absolute;inset:0;border-radius:30px;background:var(--surface);border:3px solid var(--line);box-shadow:0 18px 34px -18px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;gap:6px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;animation:up .45s cubic-bezier(.2,.9,.3,1) both;z-index:2}
+.sw-card.drag{cursor:grabbing;transition:none!important}
+.sw-card.under{transform:scale(.93) translateY(14px);opacity:.75;pointer-events:none;z-index:1;animation:none}
+.sw-card .e{font-size:5.4rem;line-height:1.05}.sw-card .n{font:600 1.4rem/1.2 var(--f-d);color:var(--head)}
+.sw-card.lean-n{border-color:var(--leaf);box-shadow:0 18px 34px -18px rgba(46,158,91,.8),0 0 0 4px rgba(46,158,91,.35)}.sw-card.lean-w{border-color:var(--coral);box-shadow:0 18px 34px -18px rgba(238,111,87,.8),0 0 0 4px rgba(238,111,87,.35)}
+.sw-stamp{position:absolute;top:18px;padding:3px 14px;border:4px solid;border-radius:12px;font:700 1.35rem var(--f-d);opacity:0;pointer-events:none;letter-spacing:.04em;background:var(--surface)}
+.sw-stamp.need{right:16px;color:var(--leaf);border-color:var(--leaf);rotate:10deg}.sw-stamp.want{left:16px;color:var(--coral);border-color:var(--coral);rotate:-10deg}
+.sw-btns{display:flex;gap:14px;justify-content:center}.sw-btns .btn{min-width:130px}
+/* results */
+.gr-res{text-align:center;padding:10px 0 6px;max-width:520px;margin-inline:auto}
+.gr-stars{display:flex;gap:10px;justify-content:center;margin-bottom:6px}
+.gs{font-size:4.2rem;line-height:1;color:var(--line)}.gs.on{color:#F2B21B;text-shadow:0 0 18px rgba(255,200,60,.8);animation:starin .7s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+.gr-stats{list-style:none;padding:0;margin:14px 0 4px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.gr-stats li{background:var(--chip);border-radius:18px;padding:10px 16px;display:flex;flex-direction:column;min-width:110px}.gr-stats b{font:700 1.7rem/1.1 var(--f-d);color:var(--head)}.gr-stats span{font-size:.85rem;color:var(--muted)}
+/* family jar */
+.jr{display:grid;grid-template-columns:minmax(190px,250px) 1fr;gap:22px 30px;align-items:start}
+.jr-jar{position:relative;width:170px;margin:0 auto 8px}.jr-jar .jarsvg{width:170px;display:block}.jr-jar.bump .jarsvg{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}
+.dropc{position:absolute;left:50%;top:-4px;margin-left:-15px;font-size:30px;font-style:normal;animation:dropc .75s cubic-bezier(.5,0,.8,.6) both;pointer-events:none}
+.jr-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.jr-acts .act{margin:0}
+/* voice picker */
+.vrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}.vrow label{margin:0}.vrow select{width:auto;max-width:100%;min-width:0;padding:8px 12px;border-radius:12px;font-size:.92rem}
+.vtip{text-align:center;margin:6px 0 0}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.12)}75%{transform:rotate(10deg) scale(1.12)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-3deg)}40%{transform:translateX(9px) rotate(3deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes chomp{0%{transform:scale(1)}30%{transform:scale(1.14,.88)}60%{transform:scale(.96,1.07)}100%{transform:scale(1)}}
+@keyframes glowp{0%,100%{box-shadow:0 6px 0 color-mix(in srgb,var(--bc) 55%,#000),0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 6px 0 color-mix(in srgb,var(--bc) 55%,#000),0 0 0 9px rgba(255,255,255,.95)}}
+@keyframes starin{0%{transform:scale(0) rotate(-140deg);opacity:0}60%{transform:scale(1.4) rotate(12deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-24px) scale(1.15)}60%{transform:translateY(0) scale(.95)}}
+@keyframes matchp{0%{transform:rotateY(180deg) scale(1)}40%{transform:rotateY(180deg) scale(1.14)}100%{transform:rotateY(180deg) scale(1)}}
+@keyframes dropc{from{transform:translateY(-10px) rotate(0);opacity:1}75%{opacity:1}to{transform:translateY(96px) rotate(360deg);opacity:0}}
+@media(max-width:700px){
+.gr-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gt{padding:14px 14px 14px;min-height:206px;border-radius:24px}.gt .ge{font-size:2.8rem}.gt .gtt{font-size:1.12rem}.gt .gtd{font-size:.86rem}.gt .gage{display:none}.gt .go{padding:6px 14px;font-size:.92rem}
+.gp{padding:14px;border-radius:24px}.sd-item{padding:14px 22px 12px}.sd-item .e{font-size:4rem}.sd-bin{padding:12px 4px 10px;font-size:.9rem}.sd-bin .bi{font-size:2rem}
+.mm-grid{grid-template-columns:repeat(3,1fr);gap:10px}.jr{grid-template-columns:1fr}.jr-acts{grid-template-columns:1fr}
+.pr-item{padding-right:52px;gap:10px}.pr-item .pe{font-size:3.2rem}.pr-tag{font-size:1.6rem}.cn.c200{--s:70px}.cn.c100{--s:66px}.cn.c25{--s:60px}.pr-coins{gap:9px}
+.gs{font-size:3.4rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.ticker .track{animation:none;flex-wrap:wrap;width:auto}.h-coin{opacity:1}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#14403A"/><circle cx="20" cy="23" r="9" fill="#FFD25A" stroke="#DDAE2C" stroke-width="2"/><path d="M20 15c0-5 2-8 6-9 1 5-1 8-6 9z" fill="#9BD770"/><path d="M20 15c0-3-2-5-6-5 0 3 2 5 6 5z" fill="#6CC070"/></svg><span>Waste Less<i>.</i> Spend Less<i>.</i></span></a>
+<nav aria-label="Main"><a href="#tools">Free tools</a><a href="#games">Games</a><a href="#challenge">30-day challenge</a><a href="#coach">Coach</a><a href="#premium">Premium</a><a href="#about">About</a></nav>
+<div class="tools-r"><button type="button" id="signin" class="btn sm" data-dyn></button><div class="lang" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button></div></div>
+</div></header>
+
+<section class="hero"><div class="blob a"></div><div class="blob b"></div>
+<div class="wrap"><div>
+<span class="pill">A calmer, lower-waste family budget</span>
+<h1><span class="ln">Green habits.</span><span class="ln">More money left over.</span></h1>
+<p class="lead">Small, practical changes can help your family waste less and spend less. Start with what you already own. No perfection required.</p>
+<div class="actions"><a class="btn primary shine" href="#challenge">Start the free 30-day challenge →</a><a class="btn ghost" href="#tools">Explore the tools</a></div>
+<ul class="chips"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#11403A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Free to start</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#11403A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No account needed</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#11403A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>English and French</li></ul>
+</div>
+<svg class="hero-art" viewBox="0 0 440 380" aria-hidden="true">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><clipPath id="hjc"><rect x="110" y="120" width="220" height="236" rx="46"/></clipPath>
+<radialGradient id="hcn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE98F"/><stop offset="1" stop-color="#FFC93C"/></radialGradient></defs>
+<ellipse cx="220" cy="366" rx="132" ry="13" fill="#000" opacity=".2"/>
+<g class="h-float" style="animation-delay:-1s"><circle cx="62" cy="150" r="30" fill="#fff" fill-opacity=".14"/><path d="M62 164c0-12 4-20 14-23 3 11-1 20-14 23z" fill="#9BD770"/><path d="M62 164c0-8-4-13-13-13 0 8 4 13 13 13z" fill="#6CC070"/></g>
+<g class="h-float" style="animation-delay:-3s"><circle cx="384" cy="206" r="28" fill="#fff" fill-opacity=".14"/><circle cx="384" cy="206" r="14" fill="url(#hcn)" stroke="#DDAE2C" stroke-width="2.5"/><path d="M384 199v14M380 203h6a3 3 0 0 1 0 6h-6" stroke="#B88A12" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<rect x="110" y="120" width="220" height="236" rx="46" fill="url(#hg)" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>
+<g class="h-sprout"><path d="M222 270 C222 200 220 120 224 58" stroke="#9BD770" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g class="h-leaf"><path d="M224 70 C252 34 292 40 300 56 C284 84 248 90 224 70Z" fill="#9BD770"/><path d="M231 68c20-10 40-12 60-6" stroke="#6CC070" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g class="h-leaf" style="animation-delay:-1.6s;transform-origin:100% 100%"><path d="M222 120 C196 88 158 94 148 112 C164 136 202 140 222 120Z" fill="#6CC070"/><path d="M215 118c-18-8-36-10-56-4" stroke="#3E9F5B" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>
+<g clip-path="url(#hjc)">
+<g fill="url(#hcn)" stroke="#DDAE2C" stroke-width="3"><circle cx="146" cy="332" r="20"/><circle cx="184" cy="334" r="20"/><circle cx="222" cy="334" r="20"/><circle cx="260" cy="334" r="20"/><circle cx="298" cy="332" r="20"/><circle cx="166" cy="304" r="20"/><circle cx="204" cy="306" r="20"/><circle cx="242" cy="306" r="20"/><circle cx="280" cy="304" r="20"/><circle cx="186" cy="278" r="20"/><circle cx="224" cy="282" r="20"/><circle cx="262" cy="278" r="20"/></g>
+<g fill="none" stroke="#DDAE2C" stroke-width="2" opacity=".7"><circle cx="186" cy="278" r="12"/><circle cx="224" cy="282" r="12"/><circle cx="262" cy="278" r="12"/><circle cx="204" cy="306" r="12"/><circle cx="242" cy="306" r="12"/><circle cx="222" cy="334" r="12"/></g></g>
+<path d="M132 150 C128 210 130 250 140 290" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" fill="none"/>
+<rect x="100" y="112" width="240" height="20" rx="10" fill="#FFD25A" stroke="#DDAE2C" stroke-width="3"/>
+<g clip-path="none"><g class="h-coin" style="animation-delay:0s"><circle cx="160" cy="20" r="19" fill="url(#hcn)" stroke="#DDAE2C" stroke-width="3"/><circle cx="160" cy="20" r="11" fill="none" stroke="#DDAE2C" stroke-width="2"/></g>
+<g class="h-coin" style="animation-delay:1.4s"><circle cx="282" cy="10" r="19" fill="url(#hcn)" stroke="#DDAE2C" stroke-width="3"/><circle cx="282" cy="10" r="11" fill="none" stroke="#DDAE2C" stroke-width="2"/></g>
+<g class="h-coin" style="animation-delay:2.8s"><circle cx="205" cy="-6" r="19" fill="url(#hcn)" stroke="#DDAE2C" stroke-width="3"/><circle cx="205" cy="-6" r="11" fill="none" stroke="#DDAE2C" stroke-width="2"/></g></g>
+<g fill="#fff"><path class="h-tw" d="M360 70l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path class="h-tw" style="animation-delay:-1s" d="M74 250l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="h-tw" style="animation-delay:-1.8s" d="M96 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="h-tw" style="animation-delay:-.5s" d="M372 290l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+</svg></div>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C200 56 420 -6 700 24S1160 52 1440 14V46H0Z" fill="currentColor"/></svg>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track"><span>Plan four dinners</span><span>Freeze before it spoils</span><span>Borrow before you buy</span><span>Wash cold</span><span>Swap, don’t shop</span><span>Track one habit</span><span>Plan four dinners</span><span>Freeze before it spoils</span><span>Borrow before you buy</span><span>Wash cold</span><span>Swap, don’t shop</span><span>Track one habit</span></div></div>
+
+<main>
+<section class="sec" style="padding-bottom:10px"><div class="wrap"><div class="grid hl" aria-label="Highlights">
+<div class="card lift rv" style="--i:0"><div class="ic"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 25V12" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round"/><path d="M15 14c0-5 3-8 9-8 0 5-3 8-9 8z" fill="#9BD770"/><path d="M15 17c0-4-2-6-8-6 0 4 2 6 8 6z" fill="#6CC070"/></svg></div><div class="kicker small">Start small</div><div class="big">1 habit</div><p>Choose one change and try it for a month. Build from there.</p></div>
+<div class="card lift rv" style="--i:1"><div class="ic"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="3" fill="#EE6F57"/><rect x="17" y="4" width="9" height="9" rx="3" fill="#FFD25A"/><rect x="4" y="17" width="9" height="9" rx="3" fill="#6FC3E0"/><rect x="17" y="17" width="9" height="9" rx="3" fill="#9BD770"/></svg></div><div class="kicker small">Family-friendly</div><div class="big">6 areas</div><p>Food, diapers, clothes, utilities, everyday swaps and free fun.</p></div>
+<div class="card lift rv" style="--i:2"><div class="ic"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 22l7-8 5 5 9-12" stroke="#14403A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="3" fill="#EE6F57"/></svg></div><div class="kicker small">Your numbers</div><div class="big">Your pace</div><p>Track your own savings. Results vary by family and local prices.</p></div>
+</div></div></section>
+
+<section class="sec" id="tools"><div class="wrap">
+<div class="shead rv"><div><div class="kick">Practical tools</div><h2>Make your savings visible.</h2></div><p class="small">Your entries are saved in this browser on this device.</p></div>
+<div class="grid">
+<div class="card lift rv" style="--i:0"><h3>Break-even calculator</h3><p class="small">How long until a reusable purchase pays for itself?</p>
+<label for="cost">Upfront cost</label><input id="cost" type="number" min="0" step=".01" value="60">
+<label for="weekly">Estimated weekly savings</label><input id="weekly" type="number" min="0" step=".01" value="12">
+<label for="currency">Currency</label><select id="currency"><option value="CAD">CAD $</option><option value="USD">USD $</option></select>
+<div class="result" id="breakResult" data-dyn aria-live="polite">Break-even: 5 weeks</div><p class="note" style="margin-top:10px">Formula: upfront cost ÷ weekly savings. Use your own prices.</p></div>
+<div class="card lift rv" style="--i:1"><h3>Monthly savings tracker</h3><p class="small">Add the savings you actually notice. Estimates are planning aids, not guarantees.</p>
+<label for="habit">Habit</label><input id="habit" placeholder="e.g., meal planning">
+<label for="amount">Amount saved this month</label><input id="amount" type="number" min="0" step=".01" placeholder="0.00">
+<button class="btn primary" id="addSaving" style="margin-top:16px">Add to tracker</button>
+<div class="result">This month: <b id="monthlyTotal" data-dyn>$0.00</b> · Yearly total: <b id="annualTotal" data-dyn>$0.00</b></div>
+<ul id="savingList" data-dyn class="list"></ul><button class="btn sm" id="clearSavings" data-dyn style="margin-top:12px"></button></div>
+<div class="card lift rv" style="--i:2"><h3>Food waste check-in</h3><p class="small">Track what your household throws away for seven days. Use the pattern to adjust your next grocery trip.</p>
+<label for="foodItem">What was wasted?</label><input id="foodItem" placeholder="e.g., spinach">
+<label for="foodCost">Approximate value (optional)</label><input id="foodCost" type="number" min="0" step=".01" placeholder="0">
+<button class="btn primary" id="addFood" style="margin-top:16px">Log food waste</button><ul id="foodList" data-dyn class="list"></ul><p class="note" style="margin-top:10px">This is a personal log, not a verified estimate of national food waste.</p></div>
+</div></div></section>
+
+<section class="sec alt" id="challenge"><div class="wrap">
+<div class="shead rv"><div><div class="kick">One step at a time</div><h2>Your 30-day greener budget.</h2></div><div class="kick" id="challengeCount" data-dyn style="margin:0">0 / 16 tasks complete</div></div>
+<div class="card rv"><div class="row"><div><strong style="font:700 1.8rem var(--f-d);color:var(--head)" id="challengePercent" data-dyn>0%</strong> <span class="small">complete</span><div class="progress"><span id="challengeBar"></span></div></div><div class="small">Miss a day? Skip ahead. Progress matters more than a perfect streak.</div></div>
+<div id="tasks" data-dyn></div></div>
+<div class="shead rv" style="margin-top:48px"><div><div class="kick">The Green-Wallet Test</div><h2>Before you buy, ask three questions.</h2></div></div>
+<section class="card rv"><label class="task"><input type="checkbox"><span>Does it replace something I already pay for?</span></label><label class="task"><input type="checkbox"><span>Will we use it again and again?</span></label><label class="task"><input type="checkbox"><span>Have I checked for a used or borrowed one first?</span></label><p class="note" style="margin-top:12px">Two or more yes answers? It may be worth buying. Fewer? Pause before you buy.</p></section>
+</div></section>
+
+<section class="sec" id="games"><div class="wrap">
+<div class="shead rv"><div><div class="kick">Play and save</div><h2>Savings games for the whole family.</h2></div></div>
+<div class="gr" id="gamesBody" data-dyn></div>
+</div></section>
+
+<section class="sec coachband" id="coach"><div class="wrap">
+<div class="shead rv"><div><div class="kick">Your coach</div><h2>Meet Léa, your money coach.</h2></div></div>
+<div class="coachgrid"><div class="coachstage rv" id="coachStage" data-dyn></div><div class="rv" id="coachText" data-dyn style="--i:1"></div></div>
+</div></section>
+
+<section class="sec alt" id="premium"><div class="wrap">
+<div class="shead rv"><div><div class="kick">Take the next step</div><h2>More structure for your family.</h2></div><div id="curBar" data-dyn></div></div>
+<div class="grid" id="plans" data-dyn></div>
+<p class="note" id="planNote" data-dyn style="margin-top:14px"></p>
+<details class="owner"><summary>For the product owner: activate sales</summary><div class="in2"><p class="small">To accept real payments, create a product in Stripe, Lemon Squeezy or another provider, then paste its hosted checkout URL here. No card details should be collected by this page.</p><label for="ownerPlan">Link to save</label><select id="ownerPlan"><option value="coach">Coach lesson checkout</option><option value="toolkit">Family Toolkit checkout</option><option value="account">Customer account page</option></select><label for="checkoutUrl">Hosted checkout URL</label><input id="checkoutUrl" placeholder="https://your-payment-provider/checkout/..." type="url"><button class="btn primary" id="saveCheckout" style="margin-top:14px">Save checkout link on this device</button><p class="note" style="margin-top:10px">For a live store, configure the URL in the deployed site and set up automatic delivery of the purchased files in your payment platform.</p>
+<label for="coachPhoto">Coach photo (shown on this device only)</label><input id="coachPhoto" type="file" accept="image/*"><div class="actions" style="margin-top:10px"><button class="btn sm" id="coachPhotoClear" type="button">Remove the photo</button></div><p class="note" style="margin-top:10px">To show a real photo or filmed video to every visitor, add it to CONFIG.coach in the site file.</p></div></details>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap">
+<div class="shead rv"><div><div class="kick">Our approach</div><h2>Green shouldn’t cost more.</h2></div></div>
+<section class="card ab rv" id="aboutBody" data-dyn></section>
+<p class="note" style="margin-top:16px">Figures in the source guide are estimates for planning. Savings vary with prices, region and family size. This product is educational and is not financial or safety advice. For secondhand baby products, check current recalls and safety standards. Never use a car seat with an unknown crash history or expiry date. Cribs and sleep products must meet current safety standards. Replace helmets after any impact. Follow the dates on infant formula.</p>
+</div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div id="dlgBody" data-dyn></div></dialog>
+<footer><div class="wrap"><div><strong>Waste Less. Spend Less.</strong><br><span class="small">Sustainable budgeting for modern families.</span></div><div class="small">© <span id="year" data-dyn></span> Waste Less. Spend Less. · Contact: <a href="mailto:edoulavo@gmail.com">edoulavo@gmail.com</a></div></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id),key='wlsl_v1';
+const FR={
+"Waste Less. Spend Less. — Family Savings Coach":"Waste Less. Spend Less. — Coach d’économies familiales",
+"Waste Less. Spend Less. — practical family habits, challenges and tools to reduce waste and save money.":"Waste Less. Spend Less. — des habitudes, des défis et des outils pratiques pour gaspiller moins et économiser.",
+"Free tools":"Outils gratuits","30-day challenge":"Défi de 30 jours","Premium":"Premium","About":"À propos",
+"A calmer, lower-waste family budget":"Un budget familial plus serein, avec moins de gaspillage",
+"Green habits.":"Des habitudes vertes.","More money left over.":"Plus d’argent dans vos poches.",
+"Small, practical changes can help your family waste less and spend less. Start with what you already own. No perfection required.":"De petits changements pratiques peuvent aider votre famille à gaspiller moins et à dépenser moins. Commencez avec ce que vous possédez déjà. La perfection n’est pas exigée.",
+"Start the free 30-day challenge →":"Commencer le défi gratuit de 30 jours →","Explore the tools":"Découvrir les outils","Highlights":"Points forts",
+"Start small":"Commencez petit","1 habit":"1 habitude","Choose one change and try it for a month. Build from there.":"Choisissez un changement et essayez-le pendant un mois. Bâtissez à partir de là.",
+"Family-friendly":"Pensé pour les familles","6 areas":"6 domaines","Food, diapers, clothes, utilities, everyday swaps and free fun.":"Alimentation, couches, vêtements, énergie et eau, échanges du quotidien et plaisirs gratuits.",
+"Your numbers":"Vos chiffres","Your pace":"À votre rythme","Track your own savings. Results vary by family and local prices.":"Suivez vos propres économies. Les résultats varient selon la famille et les prix locaux.",
+"Practical tools":"Outils pratiques","Make your savings visible.":"Rendez vos économies visibles.","Your entries are saved in this browser on this device.":"Vos données sont enregistrées dans ce navigateur, sur cet appareil.",
+"Break-even calculator":"Calculateur de rentabilité","How long until a reusable purchase pays for itself?":"En combien de temps un achat réutilisable se rentabilise-t-il ?",
+"Upfront cost":"Coût initial","Estimated weekly savings":"Économies hebdomadaires estimées","Currency":"Devise","CAD $":"Dollar canadien (CAD)","USD $":"Dollar américain (USD)",
+"Formula: upfront cost ÷ weekly savings. Use your own prices.":"Formule : coût initial ÷ économies hebdomadaires. Utilisez vos propres prix.",
+"Monthly savings tracker":"Suivi mensuel des économies","Add the savings you actually notice. Estimates are planning aids, not guarantees.":"Ajoutez les économies que vous constatez réellement. Les estimations sont des outils de planification, pas des garanties.",
+"Habit":"Habitude","e.g., meal planning":"p. ex. planifier les repas","Amount saved this month":"Montant économisé ce mois-ci","0.00":"0,00","Add to tracker":"Ajouter au suivi",
+"This month:":"Ce mois-ci :","· Yearly total:":"· Total annuel :","Clear entries":"Effacer les entrées",
+"Food waste check-in":"Bilan du gaspillage alimentaire","Track what your household throws away for seven days. Use the pattern to adjust your next grocery trip.":"Notez ce que votre ménage jette pendant sept jours. Servez-vous de ce portrait pour ajuster votre prochaine épicerie.",
+"What was wasted?":"Qu’est-ce qui a été gaspillé ?","e.g., spinach":"p. ex. des épinards","Approximate value (optional)":"Valeur approximative (facultatif)","Log food waste":"Noter le gaspillage",
+"This is a personal log, not a verified estimate of national food waste.":"Ceci est un registre personnel, et non une estimation vérifiée du gaspillage alimentaire à l’échelle nationale.",
+"One step at a time":"Un pas à la fois","Your 30-day greener budget.":"Votre budget plus vert en 30 jours.","complete":"accompli",
+"Miss a day? Skip ahead. Progress matters more than a perfect streak.":"Une journée manquée ? Passez à la suite. Le progrès compte plus qu’une série parfaite.",
+"The Green-Wallet Test":"Le test du portefeuille vert","Before you buy, ask three questions.":"Avant d’acheter, posez-vous trois questions.",
+"Does it replace something I already pay for?":"Cela remplace-t-il quelque chose que je paie déjà ?","Will we use it again and again?":"L’utiliserons-nous encore et encore ?",
+"Have I checked for a used or borrowed one first?":"Ai-je d’abord cherché un article d’occasion ou emprunté ?",
+"Two or more yes answers? It may be worth buying. Fewer? Pause before you buy.":"Deux réponses « oui » ou plus ? L’achat en vaut peut-être la peine. Moins ? Faites une pause avant d’acheter.",
+"Take the next step":"Passez à l’étape suivante","More structure for your family.":"Plus de structure pour votre famille.",
+"Free":"Gratuit","Starter guide":"Guide de démarrage","$0":"0\u00a0$","Core habits, the six savings areas and a simple 30-day plan.":"Les habitudes de base, les six domaines d’économies et un plan simple de 30 jours.","Download starter guide":"Télécharger le guide de démarrage",
+"Premium bundle":"Ensemble premium","Family Savings Toolkit":"Trousse d’économies familiales","$19.99 CAD":"19,99\u00a0$\u00a0CA",
+"Printable workbook, habit tracker, food-waste log, family planning pages and break-even worksheet.":"Cahier imprimable, suivi des habitudes, registre du gaspillage alimentaire, pages de planification familiale et feuille de calcul de rentabilité.",
+"Buy the toolkit":"Acheter la trousse",
+"Checkout is not active yet. The owner must connect a payment provider and replace the checkout link before accepting payments.":"Le paiement n’est pas encore actif. Le propriétaire doit connecter un fournisseur de paiement et remplacer le lien de paiement avant d’accepter des paiements.",
+"Digital edition":"Édition numérique","Interactive coach":"Coach interactif","$9.99 CAD":"9,99\u00a0$\u00a0CA","Use the browser-based tools, challenge checklist and personal savings tracker.":"Utilisez les outils du navigateur, la liste de vérification du défi et le suivi personnel des économies.","Try the tools":"Essayer les outils",
+"For the product owner: activate sales":"Pour le propriétaire du produit : activer les ventes",
+"To accept real payments, create a product in Stripe, Lemon Squeezy or another provider, then paste its hosted checkout URL here. No card details should be collected by this page.":"Pour accepter de vrais paiements, créez un produit dans Stripe, Lemon Squeezy ou chez un autre fournisseur, puis collez ici l’URL de sa page de paiement hébergée. Cette page ne doit recueillir aucun renseignement de carte.",
+"Hosted checkout URL":"URL de la page de paiement hébergée","https://your-payment-provider/checkout/...":"https://votre-fournisseur-de-paiement/checkout/...",
+"Save checkout link on this device":"Enregistrer le lien de paiement sur cet appareil",
+"For a live store, configure the URL in the deployed site and set up automatic delivery of the purchased files in your payment platform.":"Pour une boutique en ligne active, configurez l’URL dans le site déployé et activez la livraison automatique des fichiers achetés dans votre plateforme de paiement.",
+"Our approach":"Notre approche","Games":"Jeux","Play and save":"Jouez et économisez","Savings games for the whole family.":"Des jeux d’épargne pour toute la famille.","Link to save":"Lien à enregistrer","Coach lesson checkout":"Paiement – leçon du coach","Family Toolkit checkout":"Paiement – trousse familiale","Customer account page":"Page du compte client","Green shouldn’t cost more.":"Les gestes verts ne devraient pas coûter plus cher.",
+"Buy less. Waste less. Use what you already own. This project is designed for busy families who want practical savings without guilt. Start with food, then choose the next habit that fits your household.":"Achetez moins. Gaspillez moins. Utilisez ce que vous possédez déjà. Ce projet s’adresse aux familles occupées qui veulent des économies concrètes, sans culpabilité. Commencez par l’alimentation, puis choisissez la prochaine habitude qui convient à votre ménage.",
+"Figures in the source guide are estimates for planning. Savings vary with prices, region and family size. This product is educational and is not financial or safety advice. For secondhand baby products, check current recalls and safety standards. Never use a car seat with an unknown crash history or expiry date. Cribs and sleep products must meet current safety standards. Replace helmets after any impact. Follow the dates on infant formula.":"Les chiffres du guide source sont des estimations à des fins de planification. Les économies varient selon les prix, la région et la taille de la famille. Ce produit est éducatif et ne constitue pas un conseil financier ni un conseil de sécurité. Pour les produits de bébé d’occasion, vérifiez les rappels en vigueur et les normes de sécurité. N’utilisez jamais un siège d’auto dont l’historique d’accident ou la date d’expiration est inconnu. Les lits de bébé et les produits pour dormir doivent respecter les normes de sécurité en vigueur. Remplacez les casques après tout impact. Respectez les dates inscrites sur les préparations pour nourrissons.",
+"Sustainable budgeting for modern families.":"Le budget durable pour les familles d’aujourd’hui.","Replace the sample contact address before launch.":"Remplacez l’adresse de contact fictive avant le lancement.",
+/* dynamic strings */
+"Remove":"Supprimer","Enter a habit and an amount.":"Entrez une habitude et un montant.","Enter a food item.":"Entrez un aliment.","Enter a valid HTTPS checkout URL.":"Entrez une URL de paiement HTTPS valide.",
+"Checkout link saved in this browser. For launch, configure it in the deployed site too.":"Lien de paiement enregistré dans ce navigateur. Pour le lancement, configurez-le aussi dans le site déployé.",
+"Click again to confirm":"Cliquez de nouveau pour confirmer","Enter a weekly savings amount greater than zero.":"Entrez des économies hebdomadaires supérieures à zéro.","tasks complete":"tâches accomplies",
+"Saved to your tracker.":"Ajouté à votre suivi.","Added to your food log.":"Ajouté à votre registre.",
+"Week 1 · Look":"Semaine 1 · Observer","Week 2 · Fix food":"Semaine 2 · Revoir l’alimentation","Week 3 · Swap and borrow":"Semaine 3 · Échanger et emprunter","Week 4 · Lock it in":"Semaine 4 · Ancrer les habitudes",
+"Track what your household throws away for seven days.":"Notez ce que votre ménage jette pendant sept jours.",
+"Review your last three utility bills.":"Examinez vos trois dernières factures d’énergie et d’eau.",
+"List items you can reuse before buying anything new.":"Dressez la liste des articles que vous pouvez réutiliser avant d’acheter du neuf.",
+"Choose one chapter or habit to start with.":"Choisissez un chapitre ou une habitude pour commencer.",
+"Plan four dinners and leave room for leftovers.":"Planifiez quatre soupers et gardez de la place pour les restes.",
+"Start an “eat me first” shelf in the fridge.":"Aménagez dans le frigo une tablette « À manger en premier ».",
+"Freeze three foods before they spoil.":"Congelez trois aliments avant qu’ils ne se gâtent.",
+"Pack leftovers for lunch.":"Apportez vos restes pour le dîner.",
+"Join a local swap or Buy Nothing group.":"Joignez-vous à un groupe d’échange local ou à un groupe Buy Nothing.",
+"Visit the library instead of buying a book.":"Allez à la bibliothèque plutôt que d’acheter un livre.",
+"Try two reusable swaps using things you own.":"Essayez deux remplacements réutilisables avec ce que vous possédez déjà.",
+"Try washing clothes in cold water when suitable.":"Essayez de laver vos vêtements à l’eau froide lorsque c’est approprié.",
+"Fill in your savings tracker.":"Remplissez votre suivi des économies.",
+"Move a chosen amount of savings toward a goal.":"Mettez de côté un montant d’économies choisi pour atteindre un objectif.",
+"Pass on outgrown gear that is safe to reuse.":"Donnez les articles devenus trop petits qui sont sécuritaires à réutiliser.",
+"Choose your next habit to keep.":"Choisissez la prochaine habitude à conserver."};
+
+Object.assign(FR,{
+"Main":"Principal","Free to start":"Gratuit pour commencer","No account needed":"Aucun compte requis","English and French":"Français et anglais",
+"Plan four dinners":"Planifiez quatre soupers","Freeze before it spoils":"Congelez avant que ça se gâte","Borrow before you buy":"Empruntez avant d’acheter","Wash cold":"Lavez à l’eau froide","Swap, don’t shop":"Échangez, n’achetez pas","Track one habit":"Suivez une seule habitude",
+"Your coach":"Votre coach","Meet Léa, your money coach.":"Faites la connaissance de Léa, votre coach en économies.",
+"Waste Less. Spend Less. · Contact:":"Waste Less. Spend Less. · Contact :",
+"Coach photo (shown on this device only)":"Photo du coach (visible sur cet appareil seulement)","Remove the photo":"Retirer la photo",
+"To show a real photo or filmed video to every visitor, add it to CONFIG.coach in the site file.":"Pour afficher une vraie photo ou une vidéo filmée à tous les visiteurs, ajoutez-la dans CONFIG.coach, dans le fichier du site."
+});
+Object.keys(FR).forEach(k=>{FR[k]=FR[k].replace(/ ([:;?!»%])/g,' $1').replace(/« /g,'« ')});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RM)document.documentElement.classList.add('anim');
+let lang='en';try{if(localStorage.getItem('wlsl_lang')==='fr')lang='fr'}catch(e){}
+const t=x=>lang==='fr'&&FR[x]!==undefined?FR[x]:x,LOC=()=>lang==='fr'?'fr-CA':'en-CA';
+const reg=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest('script,style,title,[data-dyn]')?1:2});for(let n;n=w.nextNode();)reg.push({n,en:n.nodeValue})}
+const attrs=[];document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>['placeholder','aria-label'].forEach(a=>{if(el.hasAttribute(a)&&el.getAttribute('aria-label')!=='Language / Langue')attrs.push({el,a,en:el.getAttribute(a)})}));
+const titleEN=document.title,descEl=document.querySelector('meta[name=description]'),descEN=descEl.content;
+const defaults=[['Week 1 · Look','Track what your household throws away for seven days.'],['Week 1 · Look','Review your last three utility bills.'],['Week 1 · Look','List items you can reuse before buying anything new.'],['Week 1 · Look','Choose one chapter or habit to start with.'],
+['Week 2 · Fix food','Plan four dinners and leave room for leftovers.'],['Week 2 · Fix food','Start an “eat me first” shelf in the fridge.'],['Week 2 · Fix food','Freeze three foods before they spoil.'],['Week 2 · Fix food','Pack leftovers for lunch.'],
+['Week 3 · Swap and borrow','Join a local swap or Buy Nothing group.'],['Week 3 · Swap and borrow','Visit the library instead of buying a book.'],['Week 3 · Swap and borrow','Try two reusable swaps using things you own.'],['Week 3 · Swap and borrow','Try washing clothes in cold water when suitable.'],
+['Week 4 · Lock it in','Fill in your savings tracker.'],['Week 4 · Lock it in','Move a chosen amount of savings toward a goal.'],['Week 4 · Lock it in','Pass on outgrown gear that is safe to reuse.'],['Week 4 · Lock it in','Choose your next habit to keep.']];
+let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+state.tasks=state.tasks||{};state.savings=state.savings||[];state.food=state.food||[];
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.className='show';clearTimeout(tt);tt=setTimeout(()=>e.className='',3500)}
+function money(n){return new Intl.NumberFormat(LOC(),{style:'currency',currency:$('currency').value}).format(n||0)}
+function weeks(n){const r=Math.round(n*10)/10,f=new Intl.NumberFormat(LOC(),{maximumFractionDigits:1}).format(r);return lang==='fr'?f+' '+(r<2?'semaine':'semaines'):f+' '+(r===1?'week':'weeks')}
+
+/* ---- effects: count-up, coin burst, confetti ---- */
+const fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');document.body.append(fx);
+const COL=['#FFD25A','#9BD770','#EE6F57','#6FC3E0','#ffffff'];
+function burst(x,y,n=12){if(RM)return;for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.PI*2*i/n+Math.random()*.6,r=40+Math.random()*70;s.className='bp';s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-24}px;--c:${COL[i%COL.length]}`;fx.append(s);setTimeout(()=>s.remove(),950)}}
+function confetti(n=80,host){if(RM)return;host=host||(dlg.open?dlg:fx);for(let i=0;i<n;i++){const s=document.createElement('i'),d=1.9+Math.random()*1.6;s.className='cf';s.style.cssText=`left:${Math.random()*100}vw;--c:${COL[i%COL.length]};--t:${d}s;--r:${Math.random()*720-360}deg;--w:${Math.random()*14-7}vw;animation-delay:${Math.random()*.5}s`;host.append(s);setTimeout(()=>s.remove(),(d+.7)*1000)}}
+function countTo(el,to,fmt,ms=650){const from=el._v==null?0:el._v;el._v=to;cancelAnimationFrame(el._r);if(RM||ms===0||from===to){el.textContent=fmt(to);return}const t0=performance.now();(function f(now){const p=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)el._r=requestAnimationFrame(f);else el.textContent=fmt(to)})(t0)}
+const centre=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* ---- tools ---- */
+function calc(){const c=+$('cost').value,w=+$('weekly').value,r=$('breakResult');r.textContent=w>0&&c>=0?(lang==='fr'?'Rentabilisé en ':'Break-even: ')+weeks(c/w):t('Enter a weekly savings amount greater than zero.')}
+let justDone=-1,lastDone=null;
+function renderTasks(instant){const root=$('tasks');root.innerHTML='';defaults.forEach((d,i)=>{const div=document.createElement('label');div.className='task'+(state.tasks[i]?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state.tasks[i];if(i===justDone&&cb.checked&&!RM)cb.classList.add('pop');cb.addEventListener('change',()=>{state.tasks[i]=cb.checked;persist();justDone=cb.checked?i:-1;const before=lastDone;renderTasks();if(cb.checked){const n=Object.values(state.tasks).filter(Boolean).length,k=root.children[i].querySelector('input');if(k){const[x,y]=centre(k);burst(x,y,10);k.focus({preventScroll:true})}if(n===defaults.length){confetti();toast(L('All 16 steps done. You did it! 🎉','Les 16 étapes sont franchies. Bravo ! 🎉'))}else if(n===8&&before<8)toast(L('Halfway there. Keep going!','Déjà à mi-chemin. Continuez !'))}});
+const sp=document.createElement('span'),b=document.createElement('b'),tx=document.createElement('span');b.textContent=t(d[0]);tx.className='tx';tx.textContent=t(d[1]);sp.append(b,document.createElement('br'),tx);div.append(cb,sp);root.append(div)});
+const done=Object.values(state.tasks).filter(Boolean).length,pct=Math.round(done/defaults.length*100);lastDone=done;$('challengeCount').textContent=done+' / '+defaults.length+' '+t('tasks complete');
+countTo($('challengePercent'),pct,v=>Math.round(v)+(lang==='fr'?' %':'%'),instant?0:500);$('challengeBar').style.width=pct+'%';justDone=-1}
+let newSaving=-1,newFood=-1;
+function renderSavings(instant){const total=state.savings.reduce((a,x)=>a+x.amount,0);countTo($('monthlyTotal'),total,money,instant?0:600);countTo($('annualTotal'),total*12,money,instant?0:600);$('savingList').innerHTML='';state.savings.forEach((x,i)=>{const li=document.createElement('li');if(i!==newSaving)li.style.animation='none';const s=document.createElement('span');s.textContent=x.habit+(lang==='fr'?' : ':': ')+money(x.amount);const b=document.createElement('button');b.className='rm';b.textContent=t('Remove');b.addEventListener('click',()=>{state.savings.splice(i,1);persist();renderSavings()});li.append(s,b);$('savingList').append(li)});newSaving=-1}
+function renderFood(){$('foodList').innerHTML='';state.food.forEach((x,i)=>{const li=document.createElement('li');if(i!==newFood)li.style.animation='none';const s=document.createElement('span');s.textContent=x.item+(x.cost>0?' — '+money(x.cost):'');li.append(s);$('foodList').append(li)});newFood=-1}
+let armed=false;function setClear(){$('clearSavings').textContent=t(armed?'Click again to confirm':'Clear entries')}
+function refresh(){calc();renderTasks(true);renderSavings(true);renderFood();setClear()}
+function applyLang(l){lang=l;try{localStorage.setItem('wlsl_lang',l)}catch(e){}document.documentElement.lang=l==='fr'?'fr-CA':'en';
+reg.forEach(o=>{const k=o.en.trim(),tr=l==='fr'?FR[k]:undefined;o.n.nodeValue=tr===undefined?o.en:o.en.replace(k,()=>tr)});
+attrs.forEach(o=>o.el.setAttribute(o.a,l==='fr'&&FR[o.en]!==undefined?FR[o.en]:o.en));
+document.title=t(titleEN);descEl.content=t(descEN);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));refresh()}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+['cost','weekly','currency'].forEach(id=>$(id).addEventListener('input',()=>{calc();renderSavings(true);renderFood()}));
+$('addSaving').onclick=e=>{const habit=$('habit').value.trim(),amount=+$('amount').value;if(!habit||$('amount').value===''||!(amount>=0)){toast(t('Enter a habit and an amount.'));return}state.savings.push({habit,amount});persist();$('habit').value='';$('amount').value='';newSaving=state.savings.length-1;renderSavings();const[x,y]=centre(e.currentTarget);burst(x,y,12);const r=$('monthlyTotal').parentElement;r.classList.remove('tick');void r.offsetWidth;r.classList.add('tick');toast(t('Saved to your tracker.'))};
+$('clearSavings').onclick=()=>{if(!armed){armed=true;setClear();setTimeout(()=>{armed=false;setClear()},4000);return}armed=false;state.savings=[];persist();renderSavings();setClear()};
+$('addFood').onclick=()=>{const item=$('foodItem').value.trim(),cost=+$('foodCost').value||0;if(!item){toast(t('Enter a food item.'));return}state.food.push({item,cost});persist();$('foodItem').value='';$('foodCost').value='';newFood=state.food.length-1;renderFood();toast(t('Added to your food log.'))};
+
+/* ===== v3: games, plans + 15% tax, checkout, member access, coach office, lesson player ===== */
+const TAX=0.15,CONFIG={links:{coach:{CAD:'',USD:''},toolkit:{CAD:'',USD:''}},paypal:{coach:'',toolkit:''},accountUrl:'',codes:[],
+coach:{name:'Léa',photo:'',video:'',audio:{en:[],fr:[]}}};
+/* CONFIG.links: your hosted checkout URLs per plan and currency. CONFIG.paypal: optional PayPal links. CONFIG.accountUrl: your provider's customer portal.
+   CONFIG.codes: [{h:'sha256 of  email|CODE  (run wlslHash("a@b.com|CODE") in the console)',plan:'coach'|'toolkit'}]
+   CONFIG.coach: name shown on the page; photo = a real photo (https URL or data: URI) that replaces the illustrated coach; video = a filmed lesson (mp4 URL or data: URI) shown to members;
+   audio = studio-quality voice recordings of Léa, one file per step: audio:{en:['audio/lea-en-1.mp3',…6 files],fr:['audio/lea-fr-1.mp3',…6 files]}. When a file exists, the lesson plays it and the captions follow it. */
+const L=(en,fr)=>lang==='fr'?fr:en,nb=x=>x.replace(/ ([:;?!»%])/g,' $1').replace(/« /g,'« '),fin=h=>lang==='fr'?nb(h):h,r2=n=>Math.round(n*100)/100;
+let saved={};try{saved=JSON.parse(localStorage.getItem('wlsl_links')||'{}')}catch(e){}
+try{const old=localStorage.getItem('wlsl_checkout');if(old&&!saved.toolkit&&!saved.coach)saved.toolkit=old}catch(e){}
+let localPhoto='';try{localPhoto=localStorage.getItem('wlsl_coachphoto')||''}catch(e){}
+const coachPhoto=()=>(CONFIG.coach.photo||localPhoto||'').replace(/["<>\s]/g,'');
+state.cur=state.cur||'CAD';state.jar=state.jar||{coins:0,goal:40,val:0.25,kids:false};state.member=state.member||null;state.vp=state.vp||{voice:true,speed:1};state.vp.v=state.vp.v||{};
+const mc=(n,c)=>new Intl.NumberFormat(LOC(),{style:'currency',currency:c}).format(n);
+const linkFor=(id,c,pm)=>(pm==='paypal'&&CONFIG.paypal[id])||CONFIG.links[id][c]||saved[id]||'';
+const hasLinks=()=>!!(saved.coach||saved.toolkit||Object.values(CONFIG.links).some(o=>o.CAD||o.USD));
+const isMember=()=>!!(state.member&&state.member.plan);
+const PL={coach:{p:{CAD:9.99,USD:7.99},n:['Coach lesson','Leçon du coach']},toolkit:{p:{CAD:19.99,USD:14.99},n:['Family Toolkit','Trousse familiale']}};
+const planItems=id=>{const n=CONFIG.coach.name;return id==='coach'?[[`Full video lesson with Coach ${n} (6 steps)`,`Leçon vidéo complète avec la coach ${n} (6 étapes)`],['Everything in the free plan','Tout ce que contient le plan gratuit']]:[['Everything in the Coach lesson','Tout ce que contient la leçon du coach'],['Printable family savings workbook','Cahier d’épargne familial imprimable']]};
+let view=null,vs={},vt=null;const dlg=$('dlg');
+async function sha256(x){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}window.wlslHash=sha256;
+const IC={
+play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>',
+pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>',
+prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="3" height="14" rx="1.2" fill="currentColor"/><path d="M19 6.2v11.6a.8.8 0 0 1-1.25.66L9.5 12.66a.8.8 0 0 1 0-1.32l8.25-5.8A.8.8 0 0 1 19 6.2z" fill="currentColor"/></svg>',
+next:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="5" width="3" height="14" rx="1.2" fill="currentColor"/><path d="M5 6.2v11.6a.8.8 0 0 0 1.25.66l8.25-5.8a.8.8 0 0 0 0-1.32L6.25 5.54A.8.8 0 0 0 5 6.2z" fill="currentColor"/></svg>',
+replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+vol:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+
+/* ---- About ---- */
+function renderAbout(){$('aboutBody').innerHTML=fin(L(
+`<p class="ablead">We’re worried about families. Grocery bills, rent, energy and everyday costs have climbed for many households, and it can feel like there is nothing left to cut. We built Waste Less. Spend Less. because we care about the people behind those budgets.</p>
+<div class="abcols"><div><h3>Why paying attention to your money matters</h3><p>When prices rise, small leaks do more damage: food that goes bad, things bought twice, bills nobody checks. Knowing where your money goes is the first step to keeping more of it. It isn’t about guilt or perfection. It’s about choices you can see.</p></div>
+<div><h3>What this page does for you</h3><p>This page gives you simple tools, a 30-day plan and a coach to help you take control of your household budget, one habit at a time. It can’t lower prices or promise a result, but it can help you spot savings you may be missing.</p></div>
+<div class="abfun"><h3>Make it fun. Make it a family thing.</h3><ul><li><b>The savings jar game:</b> kids earn coins for money-smart habits, and the family sets aside the real amount.</li><li><b>Six playable games:</b> sort waste, catch coins, pay exact prices, match pictures and words, and swipe needs or wants.</li><li><b>The needs-or-wants game:</b> quick rounds that teach kids to pause before buying.</li><li><b>The family challenge:</b> everyone picks one habit and you check it off together.</li><li><b>Reward goals, not spending:</b> choose a goal, like a picnic or a game night, and fill the jar to get there.</li><li><b>Jobs for kids:</b> a “Light Patrol” and a “Water Watcher.”</li></ul></div></div>`,
+`<p class="ablead">Nous nous soucions des familles. Les factures d’épicerie, le loyer, l’énergie et les dépenses du quotidien ont grimpé pour beaucoup de ménages, et il peut sembler qu’il ne reste plus rien à couper. Nous avons créé Waste Less. Spend Less. parce que les personnes derrière ces budgets nous importent.</p>
+<div class="abcols"><div><h3>Pourquoi surveiller son argent est important</h3><p>Quand les prix montent, les petites fuites font plus de dégâts : de la nourriture qui se perd, des achats faits en double, des factures que personne ne vérifie. Savoir où va votre argent est la première étape pour en garder davantage. Il ne s’agit ni de culpabilité ni de perfection. Il s’agit de choix que l’on peut voir.</p></div>
+<div><h3>Ce que cette page fait pour vous</h3><p>Cette page vous offre des outils simples, un plan de 30 jours et un coach pour reprendre le contrôle du budget de votre ménage, une habitude à la fois. Elle ne peut pas faire baisser les prix ni promettre un résultat, mais elle peut vous aider à repérer des économies que vous auriez peut-être manquées.</p></div>
+<div class="abfun"><h3>Rendez ça amusant. Rendez ça familial.</h3><ul><li><b>Le jeu de la tirelire :</b> les enfants gagnent des pièces pour de bonnes habitudes, et la famille met de côté le vrai montant.</li><li><b>Six jeux à jouer :</b> trier les déchets, attraper des pièces, payer le prix exact, associer images et mots, et glisser les besoins ou les envies.</li><li><b>Le jeu besoin ou envie :</b> de courtes manches qui apprennent aux enfants à faire une pause avant d’acheter.</li><li><b>Le défi familial :</b> chacun choisit une habitude et on la coche ensemble.</li><li><b>Récompensez les objectifs, pas les dépenses :</b> choisissez un but, comme un pique-nique ou une soirée de jeux, et remplissez la tirelire pour l’atteindre.</li><li><b>Des rôles pour les enfants :</b> une « patrouille des lumières » et un « gardien de l’eau ».</li></ul></div></div>`))}
+
+/* ---- Léa's voice: choose the most natural girl voice this device offers ---- */
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HAS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+const SOFT=.94,norm=x=>(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const V_NAT=/natural|neural|premium|enhanced|siri|studio|wavenet|journey|online/;
+const V_FEM=/\b(amelie|audrey|aurelie|marie|julie|sylvie|denise|eloise|brigitte|caroline|chantal|hortense|jenny|aria|libby|sonia|natasha|clara|samantha|karen|moira|tessa|serena|allison|ava|susan|zira|fiona|catherine|emma|joanna|salli|kendra|kimberly|ivy|nicole|olivia|ruth|amy|emily|sara|lea|louise|celine|lucie|paulina|monica|vivienne|ludivine|ariane|isabelle|nathalie|michelle|sally|zoe|female|femme|woman|girl|ana|jane|nancy|sonya|lisa|sophie|charlotte|lola|katherine|heather|laura|elena|helene|marion|margaux)\b/;
+const V_MAL=/\b(thomas|daniel|alex|fred|jacques|henri|antoine|mark|david|george|guy|ryan|liam|william|claude|jean|nicolas|paul|richard|james|aaron|arthur|gordon|oliver|rishi|eddy|reed|rocko|grandpa|male|homme|man|boy|bruce|ralph|junior|albert|remy|maxime|fabrice|mathieu|yannick|gerard|jerome|alain|bernard|pierre|luc|brandon|davis|jason|tony|andrew|brian|christopher|eric|steffan|roger|connor|mitchell|ronan|sean|henry|felix|victor|louis|hugo|leo)\b/;
+const V_ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|princess|espeak|kathy|agnes|vicki|victoria|hysterical/;
+function vScore(v,lg){const n=norm(v.name),l=(v.lang||'').replace('_','-').toLowerCase();if(l.slice(0,2)!==lg)return-1e3;let s=0;
+s+=lg==='fr'?(l==='fr-ca'?30:l==='fr-fr'?20:10):(l==='en-ca'?26:/^en-(us|gb|au)$/.test(l)?20:8);
+if(V_NAT.test(n))s+=70;if(/google/.test(n))s+=28;if(V_FEM.test(n))s+=45;if(V_MAL.test(n))s-=90;if(V_ODD.test(n))s-=120;if(v.default)s+=3;return s}
+const voicesFor=lg=>{let a=[];if(HAS)try{a=speechSynthesis.getVoices()||[]}catch(e){}return a.map(v=>({v,s:vScore(v,lg)})).filter(o=>o.s>-500).sort((x,y)=>y.s-x.s).map(o=>o.v)};
+const pickVoice=lg=>{const l=voicesFor(lg),id=(state.vp.v||{})[lg];return l.find(v=>v.voiceURI===id)||l[0]||null};
+const pitchFor=v=>v&&V_NAT.test(norm(v.name))?1.04:1.1;
+const shortName=v=>(V_NAT.test(norm(v.name))?'★ ':'')+v.name.replace(/^Microsoft\s+/,'').replace(/\s+Online\s+\(Natural\)/,' (Natural)').replace(/\s+-\s+.*$/,'')+' · '+v.lang;
+function applyVoice(u){const v=pickVoice(lang);if(v){u.voice=v;u.lang=v.lang}else u.lang=LOC();u.rate=Math.min(2,(vs.speed||1)*SOFT);u.pitch=pitchFor(v);return u}
+function speakText(txt){if(!HAS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);applyVoice(u);u.rate=SOFT;speechSynthesis.speak(u)}catch(e){}}
+const hasAudio=()=>{const a=CONFIG.coach.audio;return!!(a&&((a.en||[]).some(Boolean)||(a.fr||[]).some(Boolean)))};
+const audioURL=i=>{const a=CONFIG.coach.audio,l=a&&a[lang];return(l&&l[i])||''};
+const VOK=()=>HAS||hasAudio();
+function voiceOptions(){const list=voicesFor(lang),sel=(state.vp.v||{})[lang]||'',best=list[0];
+return `<option value="">${L('Auto: best girl voice','Auto : la meilleure voix féminine')}${best?' — '+esc(shortName(best)):''}</option>`+list.map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===sel?' selected':''}>${esc(shortName(v))}</option>`).join('')}
+function voiceTip(){if(!HAS)return'';const b=pickVoice(lang);
+if(!b)return L('No voice for this language was found on this device. The captions still follow along.','Aucune voix pour cette langue n’a été trouvée sur cet appareil. Les sous-titres suivent tout de même.');
+if(V_NAT.test(norm(b.name)))return L('Voice in use: ','Voix utilisée : ')+esc(shortName(b));
+return L('Tip: for a more natural voice, open this page in Microsoft Edge or Safari, or add an “enhanced” voice in your device settings.','Astuce : pour une voix plus naturelle, ouvrez cette page dans Microsoft Edge ou Safari, ou ajoutez une voix « améliorée » dans les réglages de votre appareil.')}
+if(HAS&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{const e=$('vsel');if(e&&view==='video'){e.innerHTML=voiceOptions();const t=$('vtip');if(t)t.innerHTML=fin(voiceTip())}});
+
+/* ---- Games (Game Room) ---- */
+/* ===== Game Room: six kid-friendly games with stars, sound, drag and swipe, and animation ===== */
+const GM=state.gm=state.gm||{};GM.stars=GM.stars||{};GM.best=GM.best||{};if(GM.snd===undefined)GM.snd=true;
+const GIDS=['sort','catch','price','memory','swipe','jar'];
+const gst=id=>GM.stars[id]||0,totalStars=()=>GIDS.reduce((a,i)=>a+gst(i),0);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let G={cur:null,res:null,kb:false,focus:'',enter:true},GT=0;           /* GT: a token that cancels old timers when a game is left or restarted */
+const later=(ms,f)=>{const t=GT;return setTimeout(()=>{if(t===GT)f()},ms)};
+const starsHtml=n=>[1,2,3].map(k=>`<span class="${k<=n?'on':''}">★</span>`).join('');
+const sayBtn=t=>HAS?`<button type="button" class="say" data-g="say" data-t="${esc(t)}" aria-label="${L('Read aloud','Lire à voix haute')}">🔊</button>`:'';
+const CLN=()=>lang==='fr'?' :':':';
+const EMF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+/* ---- little synthesised sounds (no files needed) ---- */
+let AC=null;
+function sfx(n){if(!GM.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+const T={ok:[[660,0,.1],[880,.1,.16]],no:[[240,0,.16],[170,.15,.22]],coin:[[988,0,.06],[1319,.06,.16]],win:[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.34]],pop:[[520,0,.07]],flip:[[420,0,.05]],bad:[[190,0,.26]]}[n]||[];
+T.forEach(([f,d,l])=>{const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+d;o.type=n==='no'||n==='bad'?'sawtooth':'triangle';o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.11,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+l);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+l+.03)})}catch(e){}}
+
+/* ---- levels ---- */
+const LV=[[0,'🌱','Seed Saver','Graine d’épargnant'],[3,'🌿','Sprout','Pousse'],[8,'🌳','Money Tree','Arbre à pièces'],[13,'🏅','Super Saver','Super épargnant'],[18,'🏆','Eco Hero','Héros écolo']];
+function lvl(){const s=totalStars();let i=0;LV.forEach((l,k)=>{if(s>=l[0])i=k});const n=LV[i+1];return{l:LV[i],next:n,pct:n?(s-LV[i][0])/(n[0]-LV[i][0]):1}}
+const GMETA={
+sort:{e:'♻️',c:'#6CC070',a:4,t:['Sort It!','Triez-le !'],d:['Drag each item to Recycle, Compost or Reuse.','Glissez chaque objet vers Recyclage, Compost ou Réemploi.']},
+catch:{e:'🐷',c:'#F2B84B',a:5,t:['Coin Catcher','Attrape-pièces'],d:['Catch the coins. Dodge the impulse buys!','Attrapez les pièces. Évitez les achats impulsifs !']},
+price:{e:'🪙',c:'#F0CB55',a:6,t:['Pay the Price','Payez le bon prix'],d:['Tap coins to pay the exact price.','Touchez des pièces pour payer le prix exact.']},
+memory:{e:'🧠',c:'#98A6F2',a:4,t:['Memory Match','Jeu de mémoire'],d:['Match each picture with its word.','Associez chaque image à son mot.']},
+swipe:{e:'🛍️',c:'#F28A74',a:6,t:['Need or Want?','Besoin ou envie ?'],d:['Swipe each card: is it a need or a want?','Glissez chaque carte : besoin ou envie ?']},
+jar:{e:'💰',c:'#6FBFE6',a:4,t:['Family Jar','La tirelire familiale'],d:['Earn coins for good habits and fill the jar.','Gagnez des pièces avec de bonnes habitudes et remplissez la tirelire.']}};
+
+/* ---- hub, panel and result screens ---- */
+const sndBtn=()=>`<button class="btn sm" data-g="snd" aria-pressed="${GM.snd}">${GM.snd?'🔊':'🔇'} ${L('Sound','Son')}${CLN()} ${GM.snd?L('on','oui'):L('off','non')}</button>`;
+function hubHtml(){const s=totalStars(),v=lvl(),max=GIDS.length*3;
+return `<p class="gr-lead">${L('Six games that teach kids about money, waste and smart choices. Earn up to three stars in each one.','Six jeux qui apprennent aux enfants l’argent, le gaspillage et les choix futés. Gagnez jusqu’à trois étoiles dans chacun.')}</p>
+<div class="gr-top${G.enter?' enter':''}"><div class="gr-lv"><span class="em" aria-hidden="true">${v.l[1]}</span><div><h3>${L('Level','Niveau')}${CLN()} ${L(v.l[2],v.l[3])}</h3><div class="gr-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${s}"><i style="--w:${Math.round(v.pct*100)}%"></i></div><p class="small" style="margin:6px 0 0">⭐ ${s} / ${max}${v.next?' · '+L(`${v.next[0]-s} more for “${v.next[2]}”`,`encore ${v.next[0]-s} pour « ${v.next[3]} »`):' · '+L('You did it!','Vous avez réussi !')}</p></div></div><div class="gr-tools">${sndBtn()}</div></div>
+<div class="gr-tiles${G.enter?' enter':''}">${GIDS.map((id,i)=>{const m=GMETA[id];return `<button class="gt" data-g="play" data-id="${id}" style="--ga:${m.c};--i:${i};--ph:${(i*.37).toFixed(2)}s"><span class="ge" aria-hidden="true">${m.e}</span><span class="gtt">${L(m.t[0],m.t[1])}</span><span class="gtd">${L(m.d[0],m.d[1])}</span><span class="gmeta"><span class="gstars" role="img" aria-label="${gst(id)} / 3">${starsHtml(gst(id))}</span><span class="gage">${L('Ages '+m.a+'+',m.a+' ans et plus')}</span></span><span class="go">${L('Play','Jouer')} ▶</span></button>`}).join('')}</div>`}
+function panelHtml(){const id=G.cur,m=GMETA[id];
+return `<div class="gp${G.enter?' enter':''}"><div class="gp-head"><button class="btn sm" data-g="home">← ${L('All games','Tous les jeux')}</button><h3><span aria-hidden="true">${m.e}</span> ${L(m.t[0],m.t[1])}</h3><span class="gstars" role="img" aria-label="${gst(id)} / 3">${starsHtml(gst(id))}</span>${sndBtn()}</div><div id="gpBody">${G.res?resHtml():GAMES[id].html()}</div></div>`}
+function resHtml(){const r=G.res;
+return `<div class="gr-res"><div class="gr-stars" role="img" aria-label="${r.stars} / 3">${[1,2,3].map(k=>`<span class="gs${k<=r.stars?' on':''}" style="--d:${(.15+k*.3).toFixed(2)}s">★</span>`).join('')}</div><h3>${L(r.t[0],r.t[1])}</h3><p>${L(r.m[0],r.m[1])}</p>${r.s&&r.s.length?`<ul class="gr-stats">${r.s.map(x=>`<li><b>${x[2]}</b><span>${L(x[0],x[1])}</span></li>`).join('')}</ul>`:''}<div class="actions" style="justify-content:center"><button class="btn primary" data-g="again">${L('Play again','Rejouer')}</button><button class="btn" data-g="home">${L('More games','Plus de jeux')}</button></div></div>`}
+function renderGames(bump){const box=$('gamesBody');if(!box)return;box.className='gr';box.innerHTML=fin(G.cur?panelHtml():hubHtml());G.enter=false;
+if(G.cur&&!G.res&&GAMES[G.cur].mount)GAMES[G.cur].mount(bump);
+if(G.kb&&G.focus&&document.activeElement===document.body){const f=box.querySelector(G.focus);if(f)f.focus({preventScroll:true})}}
+function startGame(id,scroll){GT++;ccStop();G.cur=id;G.res=null;G.focus='';G.enter=true;GAMES[id].init();sfx('pop');renderGames();if(scroll)$('gamesBody').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function leaveGame(){GT++;ccStop();G.cur=null;G.res=null;G.focus='';G.enter=true;renderGames();$('gamesBody').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function finish(id,stars,r){GT++;ccStop();const prev=gst(id);GM.stars[id]=Math.max(prev,stars);persist();G.res=Object.assign({stars},r);G.enter=true;sfx('win');renderGames();confetti(stars>=3?80:30);if(stars>prev)toast(L('New star earned! ⭐','Nouvelle étoile gagnée ! ⭐'))}
+const tier=(s,a,b,x3,x2,x1)=>s>=a?x3:s>=b?x2:x1;
+
+/* ===== 1. Sort It! ===== */
+const SBINS=[['recycle','♻️','Recycle','Recyclage','#6FB8EA'],['compost','🌱','Compost','Compost','#7BCB74'],['reuse','🔁','Reuse or donate','Réemploi ou don','#F5BE55']];
+const SP=[['🍌','Banana peel','Pelure de banane','compost','Food scraps turn into rich soil.','Les restes de nourriture deviennent de la bonne terre.'],
+['🍎','Apple core','Trognon de pomme','compost','Apple cores break down into soil for plants.','Les trognons se décomposent en terre pour les plantes.'],
+['🥚','Eggshells','Coquilles d’œufs','compost','Eggshells feed the soil.','Les coquilles d’œufs nourrissent la terre.'],
+['🥕','Carrot peels','Pelures de carotte','compost','Veggie peels make great compost.','Les pelures de légumes font un excellent compost.'],
+['🍂','Dry leaves','Feuilles mortes','compost','Leaves turn into soil over time.','Les feuilles deviennent de la terre avec le temps.'],
+['🥫','Tin can','Boîte de conserve','recycle','Rinse it. Metal can be melted into something new.','Rincez-la. Le métal peut être fondu pour faire du neuf.'],
+['📰','Old newspaper','Vieux journal','recycle','Paper is turned into new paper.','Le papier devient du papier neuf.'],
+['🍾','Glass bottle','Bouteille en verre','recycle','Glass can be recycled again and again.','Le verre peut être recyclé encore et encore.'],
+['🧴','Empty plastic bottle','Bouteille en plastique vide','recycle','Empty and rinse it first.','Videz-la et rincez-la d’abord.'],
+['📦','Cardboard box','Boîte en carton','recycle','Flatten it so it fits in the bin.','Aplatissez-la pour qu’elle entre dans le bac.'],
+['👕','Outgrown T-shirt','T-shirt devenu trop petit','reuse','Pass it on to a friend or donate it.','Donnez-le à un ami ou à un organisme.'],
+['🧸','Toy nobody plays with','Jouet dont personne ne se sert','reuse','Swap it or donate it. Someone will love it.','Échangez-le ou donnez-le. Quelqu’un va l’adorer.'],
+['📚','Finished storybook','Livre d’histoires terminé','reuse','Share it, swap it or give it to the library.','Prêtez-le, échangez-le ou donnez-le à la bibliothèque.'],
+['🍯','Empty glass jar','Pot en verre vide','reuse','Wash it and keep pencils or snacks in it.','Lavez-le et rangez-y des crayons ou des collations.'],
+['🧥','Outgrown winter coat','Manteau d’hiver trop petit','reuse','Perfect for a coat swap or a donation.','Parfait pour un échange de manteaux ou un don.']];
+let SO={q:[],i:0,score:0,res:[],busy:false,fb:null,streak:0};
+function sortInit(){const by=b=>shuf(SP.filter(p=>p[3]===b));const r=[...by('recycle').slice(0,3),...by('compost').slice(0,3),...by('reuse').slice(0,3)];const rest=shuf(SP.filter(p=>!r.includes(p)));SO={q:shuf([...r,rest[0]]),i:0,score:0,res:[],busy:false,fb:null,streak:0}}
+const dots=(n,res,cur)=>`<div class="sd-prog" role="img" aria-label="${cur+1} / ${n}">${Array.from({length:n},(_,k)=>`<i class="${res[k]===1?'ok':res[k]===0?'no':k===cur?'cur':''}"></i>`).join('')}</div>`;
+const fbTxt=o=>lang==='fr'?nb(o.fr):o.en;
+function sortHtml(){const it=SO.q[SO.i];
+return `<div class="sd">${dots(SO.q.length,SO.res,SO.i)}
+<p class="small sd-hint">${SO.i===0&&!SO.fb?L('Drag the item into the right bin. Or tap a bin.','Glissez l’objet dans le bon bac. Ou touchez un bac.'):`${L('Streak','Série')}${CLN()} ${SO.streak} 🔥`}</p>
+<div class="sd-stage"><div class="sd-item" id="sdItem"><span class="e" aria-hidden="true">${it[0]}</span><span class="n">${L(it[1],it[2])}</span>${sayBtn(L(it[1],it[2]))}</div></div>
+<div class="sd-bins">${SBINS.map((b,k)=>`<button class="sd-bin" data-g="bin" data-b="${b[0]}" style="--bc:${b[4]}" aria-keyshortcuts="${k+1}"><span class="bi" aria-hidden="true">${b[1]}</span><span>${L(b[2],b[3])}</span></button>`).join('')}</div>
+<div class="result sd-fb${SO.fb?(SO.fb.ok?' good':' bad'):''}" aria-live="polite"${SO.fb?'':' hidden'}>${SO.fb?fbTxt(SO.fb):''}</div>
+<p class="note" style="text-align:center">${L('Rules differ from city to city. Ask a grown-up to check yours.','Les règles changent d’une ville à l’autre. Demandez à un adulte de vérifier les vôtres.')}</p></div>`}
+const binAt=(x,y)=>{for(const b of document.querySelectorAll('.sd-bin')){const r=b.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top-28&&y<=r.bottom+28)return b}return null};
+function sortMount(){const it=$('sdItem');if(!it)return;let d=null;
+it.addEventListener('pointerdown',e=>{if(SO.busy||e.target.closest('.say'))return;d={x:e.clientX,y:e.clientY,m:false};try{it.setPointerCapture(e.pointerId)}catch(x){}it.classList.add('drag')});
+it.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6)d.m=true;it.style.translate=`${dx}px ${dy}px`;it.style.rotate=`${clamp(dx*.06,-12,12)}deg`;const hot=binAt(e.clientX,e.clientY);document.querySelectorAll('.sd-bin').forEach(b=>b.classList.toggle('hot',b===hot))});
+const end=e=>{if(!d)return;const was=d;d=null;it.classList.remove('drag');document.querySelectorAll('.sd-bin').forEach(b=>b.classList.remove('hot'));const hot=was.m&&e.type==='pointerup'?binAt(e.clientX,e.clientY):null;
+if(hot)sortPick(hot.dataset.b);else{it.style.transition='translate .35s cubic-bezier(.3,1.6,.5,1),rotate .35s';it.style.translate='0 0';it.style.rotate='0deg';later(380,()=>{it.style.transition=''})}};
+it.addEventListener('pointerup',end);it.addEventListener('pointercancel',end)}
+function fly(node,bin){if(!node||!bin)return;const a=node.getBoundingClientRect(),b=bin.getBoundingClientRect(),p=(node.style.translate||'0px 0px').split(' '),tx=parseFloat(p[0])||0,ty=parseFloat(p[1])||0;
+const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height*.4-(a.top+a.height/2);
+node.style.transition='translate .5s cubic-bezier(.5,0,.75,.4),scale .5s,opacity .5s,rotate .5s';node.style.translate=`${tx+dx}px ${ty+dy}px`;node.style.scale='.15';node.style.rotate='25deg';node.style.opacity='0'}
+function sortPick(bin){if(SO.busy||G.cur!=='sort'||G.res)return;const it=SO.q[SO.i],ok=it[3]===bin;SO.busy=true;
+const node=$('sdItem'),bn=document.querySelector(`.sd-bin[data-b="${bin}"]`),good=document.querySelector(`.sd-bin[data-b="${it[3]}"]`),gn=SBINS.find(b=>b[0]===it[3]);
+SO.res[SO.i]=ok?1:0;
+if(ok){SO.score++;SO.streak++;sfx('ok');fly(node,bn);bn.classList.add('chomp');const[x,y]=centre(bn);burst(x,y,12);SO.fb={ok:true,en:'Yes! '+it[4],fr:'Oui ! '+it[5]}}
+else{SO.streak=0;sfx('no');node.classList.add('shake');bn.classList.add('nope');good.classList.add('hint');SO.fb={ok:false,en:`Not quite. This one goes in “${gn[2]}”. ${it[4]}`,fr:`Pas tout à fait. Celui-ci va dans « ${gn[3]} ». ${it[5]}`}}
+const fb=document.querySelector('.sd-fb');if(fb){fb.hidden=false;fb.className='result sd-fb '+(ok?'good':'bad');fb.textContent=fbTxt(SO.fb)}
+later(ok?1000:2400,()=>{SO.i++;SO.busy=false;SO.fb=null;if(SO.i>=SO.q.length){const s=SO.score;GM.best.sort=Math.max(GM.best.sort||0,s);const st=tier(s,9,7,3,2,1);
+finish('sort',st,{t:tier(st,3,2,['Sorting superstar!','Superchampion du tri !'],['Great sorting!','Beau tri !'],['Nice try!','Bel effort !']),m:['Every item you reuse, recycle or compost means less waste and less money spent.','Chaque objet que vous réutilisez, recyclez ou compostez, c’est moins de déchets et moins d’argent dépensé.'],s:[['Sorted correctly','Bien triés',s+' / '+SO.q.length],['Best score','Meilleur score',GM.best.sort+' / '+SO.q.length]]})}else renderGames()})}
+
+/* ===== 2. Coin Catcher (canvas) ===== */
+const CW=360,CH=480;let CC=null,ccRaf=0;
+function ccInit(){CC={run:false,done:false,t:30,score:0,px:CW/2,tx:CW/2,dir:0,items:[],parts:[],pops:[],spawn:.3,last:0,caught:0,bad:0,dodged:0,sq:0,sad:0,shake:0,time:0,clouds:[{x:30,y:70,s:1},{x:210,y:130,s:.7}]}}
+function ccHtml(){return `<div class="cc"><div class="cc-hud"><span class="chip">⏱ <b id="ccT">${Math.ceil(CC.t)}</b> s</span><span class="chip">🪙 <b id="ccS">${CC.score}</b></span></div>
+<div class="cc-wrap"><canvas id="ccv" role="img" aria-label="${L('Game area: move the piggy bank to catch the falling coins','Aire de jeu : déplacez la tirelire pour attraper les pièces qui tombent')}"></canvas>${CC.run?'':`<div class="cc-over"><div><div class="cc-big" aria-hidden="true">🐷🪙</div><p><b>${L('Catch the coins. Dodge the impulse buys!','Attrapez les pièces. Évitez les achats impulsifs !')}</b></p><p class="small">${L('Drag to move, or use the arrow keys or the buttons.','Glissez pour bouger, ou utilisez les flèches du clavier ou les boutons.')}</p><button class="btn primary" data-g="cstart">▶ ${L('Start','Commencer')}</button></div></div>`}</div>
+<div class="cc-pad"><button class="btn" id="ccL" aria-label="${L('Move left','Aller à gauche')}">◀</button><button class="btn" id="ccR" aria-label="${L('Move right','Aller à droite')}">▶</button></div>
+<p class="cc-key"><span>🪙 +1</span><span>💰 +5</span><span>🍬 🎮 🛍️ −3</span></p></div>`}
+function ccMount(){const cv=$('ccv');if(!cv)return;const d=Math.min(2,window.devicePixelRatio||1);cv.width=CW*d;cv.height=CH*d;cv._d=d;
+const mv=e=>{const r=cv.getBoundingClientRect();CC.tx=clamp((e.clientX-r.left)/r.width*CW,30,CW-30)};
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}mv(e)});cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0)mv(e)});
+[['ccL',-1],['ccR',1]].forEach(([id,k])=>{const b=$(id),dn=e=>{e.preventDefault();CC.dir=k},up=()=>{if(CC.dir===k)CC.dir=0};b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')CC.tx=clamp(CC.tx+k*60,30,CW-30)})});
+ccDraw();if(CC.run&&!ccRaf){CC.last=performance.now();ccRaf=requestAnimationFrame(ccLoop)}}
+function ccStart(){if(!CC)ccInit();CC.run=true;sfx('pop');renderGames()}
+function ccStop(){cancelAnimationFrame(ccRaf);ccRaf=0;if(CC)CC.run=false}
+function ccLoop(now){ccRaf=0;if(!CC||G.cur!=='catch'||G.res||!CC.run)return;if(document.hidden){CC.last=now;ccRaf=requestAnimationFrame(ccLoop);return}
+const dt=Math.min(.05,(now-CC.last)/1000);CC.last=now;ccStep(dt);if(!CC.run)return;ccDraw();ccRaf=requestAnimationFrame(ccLoop)}
+function ccSpark(x,y){if(RM)return;for(let i=0;i<8;i++)CC.parts.push({x,y,vx:rnd(-90,90),vy:rnd(-220,-80),l:rnd(.35,.6),c:pick(['#FFD25A','#fff','#9BD770'])})}
+function ccStep(dt){CC.t-=dt;CC.time+=dt;if(CC.dir)CC.tx=clamp(CC.tx+CC.dir*340*dt,30,CW-30);CC.px+=(CC.tx-CC.px)*Math.min(1,dt*16);
+const prog=1-Math.max(0,CC.t)/30;CC.spawn-=dt;
+if(CC.spawn<=0){CC.spawn=rnd(.5,.8)-prog*.25;const r=Math.random(),bad=r<.24,big=!bad&&r>.92;CC.items.push({x:rnd(28,CW-28),y:-30,v:rnd(130,170)+prog*120,r:rnd(-3,3),a:0,e:bad?pick(['🍬','🎮','🛍️']):big?'💰':'🪙',bad,pts:bad?-3:big?5:1})}
+const by=CH-62;
+CC.items=CC.items.filter(it=>{it.y+=it.v*dt;it.a+=it.r*dt;
+if(it.y>by-24&&it.y<by+30&&Math.abs(it.x-CC.px)<46){CC.score=Math.max(0,CC.score+it.pts);if(it.bad){CC.bad++;CC.sad=.8;CC.shake=.3;sfx('bad');CC.pops.push({x:it.x,y:by-34,t:'−3',c:'#EE6F57',l:.8})}else{CC.caught++;CC.sq=.2;sfx('coin');CC.pops.push({x:it.x,y:by-34,t:'+'+it.pts,c:'#FFD25A',l:.8});ccSpark(it.x,by-24)}const s=$('ccS');if(s)s.textContent=CC.score;return false}
+if(it.y>CH+30){if(it.bad)CC.dodged++;return false}return true});
+CC.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=520*dt;p.l-=dt});CC.parts=CC.parts.filter(p=>p.l>0);CC.pops.forEach(p=>{p.y-=46*dt;p.l-=dt});CC.pops=CC.pops.filter(p=>p.l>0);
+CC.sq=Math.max(0,CC.sq-dt);CC.sad=Math.max(0,CC.sad-dt);CC.shake=Math.max(0,CC.shake-dt);
+const tt=$('ccT');if(tt)tt.textContent=Math.max(0,Math.ceil(CC.t));
+if(CC.t<=0){CC.t=0;CC.done=true;ccEnd()}}
+function ccEnd(){ccStop();const s=CC.score;GM.best.catch=Math.max(GM.best.catch||0,s);const st=tier(s,25,15,3,2,1);
+finish('catch',st,{t:tier(st,3,2,['Super saver!','Super épargnant !'],['Nice catching!','Belle prise !'],['Good start!','Bon début !']),m:['Smart savers keep their eyes on the goal. Waiting a day before buying helps you dodge impulse buys.','Les épargnants futés gardent l’œil sur leur objectif. Attendre une journée avant d’acheter aide à éviter les achats impulsifs.'],s:[['Coins saved','Pièces épargnées',s],['Impulse buys dodged','Achats impulsifs évités',CC.dodged],['Best score','Meilleur score',GM.best.catch]]})}
+function cloud(c,x,y,s){c.beginPath();[[0,0,15],[18,-9,20],[40,0,16]].forEach(([dx,dy,r])=>{c.moveTo(x+dx*s+r*s,y+dy*s);c.arc(x+dx*s,y+dy*s,r*s,0,7)});c.rect(x,y-2*s,40*s,17*s);c.fill()}
+function ccDraw(){const cv=$('ccv');if(!cv||!CC)return;const c=cv.getContext('2d'),d=cv._d||1;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,CW,CH);
+const g=c.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#8ED4F5');g.addColorStop(.7,'#E2F6FF');g.addColorStop(1,'#E8F8D8');c.fillStyle=g;c.fillRect(0,0,CW,CH);
+c.fillStyle='rgba(255,246,200,.55)';c.beginPath();c.arc(300,70,48+Math.sin(CC.time*2)*4,0,7);c.fill();c.fillStyle='#FFE17A';c.beginPath();c.arc(300,70,32,0,7);c.fill();
+CC.clouds.forEach(k=>{if(CC.run)k.x+=.18*k.s;if(k.x>CW+60)k.x=-90;c.fillStyle='rgba(255,255,255,.92)';cloud(c,k.x,k.y,k.s)});
+c.fillStyle='#BFE59B';c.beginPath();c.moveTo(0,CH-70);c.quadraticCurveTo(90,CH-125,200,CH-82);c.quadraticCurveTo(300,CH-45,CW,CH-92);c.lineTo(CW,CH);c.lineTo(0,CH);c.fill();c.fillStyle='#7BCB6B';c.fillRect(0,CH-30,CW,30);
+c.textAlign='center';c.textBaseline='middle';
+CC.items.forEach(it=>{c.save();c.translate(it.x,it.y);c.rotate(it.a*.3);c.font='34px '+EMF;c.fillText(it.e,0,0);c.restore()});
+const sq=CC.sq>0?1+Math.sin(CC.sq/.2*Math.PI)*.18:1,sh=CC.shake>0?Math.sin(CC.time*60)*4:0;
+c.save();c.translate(CC.px+sh,CH-62);c.scale(1.02/sq,sq);c.rotate((CC.tx-CC.px)*.004);c.font='60px '+EMF;c.fillText('🐷',0,0);c.restore();
+if(CC.sad>0){c.font='24px '+EMF;c.fillText('💢',CC.px+28,CH-104)}
+CC.parts.forEach(p=>{c.globalAlpha=clamp(p.l*2.5,0,1);c.fillStyle=p.c;c.fillRect(p.x,p.y,5,5)});c.globalAlpha=1;
+CC.pops.forEach(p=>{c.globalAlpha=clamp(p.l*2,0,1);c.font='700 24px Fredoka,system-ui,sans-serif';c.lineWidth=4;c.strokeStyle='#14403A';c.strokeText(p.t,p.x,p.y);c.fillStyle=p.c;c.fillText(p.t,p.x,p.y)});c.globalAlpha=1}
+document.addEventListener('keydown',e=>{if(G.cur!=='catch'||!CC||!CC.run)return;if(e.key==='ArrowLeft'||e.key==='a')CC.dir=-1;else if(e.key==='ArrowRight'||e.key==='d')CC.dir=1;else return;e.preventDefault()});
+document.addEventListener('keyup',e=>{if(!CC)return;if((e.key==='ArrowLeft'||e.key==='a')&&CC.dir===-1)CC.dir=0;if((e.key==='ArrowRight'||e.key==='d')&&CC.dir===1)CC.dir=0});
+
+/* ===== 3. Pay the Price (coins) ===== */
+const COINS={CAD:[5,10,25,100,200],USD:[1,5,10,25,100]};
+const PI=[[1,'🍬','a candy','un bonbon',[10,15,20,25]],[1,'🎈','a balloon','un ballon',[20,30,35]],[1,'✏️','a pencil','un crayon',[25,35,40,45]],
+[2,'🍌','a banana','une banane',[55,60,70]],[2,'🍎','an apple','une pomme',[65,75,85]],[2,'🍪','a cookie','un biscuit',[50,60,75,90]],
+[3,'🧃','a juice box','une boîte de jus',[100,110,125,135,150]],[3,'🥨','a pretzel','un bretzel',[100,115,125]],[3,'🍇','some grapes','des raisins',[110,135,140]],
+[4,'🍦','an ice cream','une crème glacée',[150,175,185,200]],[4,'🌭','a hot dog','un hot-dog',[175,200,225]],[4,'🥤','a smoothie','un smoothie',[185,200,215]],
+[5,'📒','a notebook','un cahier',[225,250,275,325]],[5,'🧸','a small toy','un petit jouet',[250,300,350,375]],[5,'🍕','a pizza slice','une pointe de pizza',[275,325,350]]];
+let PR={r:0,tray:[],mis:0,over:false,busy:false,rounds:[],newK:-1};
+const coinLbl=v=>v<100?(lang==='fr'?v+' ¢':v+'¢'):(lang==='fr'?(v/100)+' $':'$'+(v/100));
+const fmtC=c=>c<100?coinLbl(c):mc(c/100,state.cur);
+const prSum=()=>PR.tray.reduce((a,b)=>a+b,0);
+function priceInit(){PR={r:0,tray:[],mis:0,over:false,busy:false,newK:-1,rounds:[1,2,3,4,5].map(t=>{const it=pick(PI.filter(p=>p[0]===t));return{e:it[1],en:it[2],fr:it[3],p:pick(it[4])}})}}
+function priceHtml(){const rd=PR.rounds[PR.r],tot=prSum(),left=rd.p-tot,ask=L('Buy '+rd.en+' for','Achetez '+rd.fr+' pour');
+const note=tot>rd.p?L('Too much! Tap a coin in your tray to take it back.','Trop ! Touchez une pièce du plateau pour la retirer.'):tot===0?L('Tap coins to add them.','Touchez des pièces pour en ajouter.'):tot===rd.p?L('Exactly right! 🎉','Le compte est bon ! 🎉'):L('Still needed: ','Il manque encore : ')+`<b>${fmtC(left)}</b>`;
+return `<div class="pr">${dots(PR.rounds.length,PR.rounds.map((_,k)=>k<PR.r?1:undefined),PR.r)}
+<div class="pr-item"><span class="pe${PR.busy?' hop':''}" aria-hidden="true">${rd.e}</span><div><p class="pr-ask">${ask}</p><div class="pr-tag">${fmtC(rd.p)}</div></div>${sayBtn(ask+' '+fmtC(rd.p))}</div>
+<div class="pr-bar${tot>rd.p?' over':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${rd.p}" aria-valuenow="${Math.min(tot,rd.p)}"><i style="width:${Math.min(100,tot/rd.p*100)}%"></i></div>
+<div class="pr-tot${tot>rd.p?' over':''}" aria-live="polite"><b>${fmtC(tot)}</b> · ${note}</div>
+<div class="pr-tray" role="group" aria-label="${L('Your coin tray','Votre plateau de pièces')}">${PR.tray.length?PR.tray.map((v,k)=>`<button class="cn c${v} mini${k===PR.newK?' pop':''}" data-g="tray" data-k="${k}" aria-label="${L('Take back','Retirer')} ${coinLbl(v)}">${coinLbl(v)}</button>`).join(''):`<span class="small">${L('Your tray is empty.','Votre plateau est vide.')}</span>`}</div>
+<div class="pr-coins" role="group" aria-label="${L('Coins','Pièces')}">${COINS[state.cur].map(v=>`<button class="cn c${v}" data-g="coin" data-v="${v}" aria-label="${L('Add','Ajouter')} ${coinLbl(v)}">${coinLbl(v)}</button>`).join('')}</div>
+<div class="actions" style="justify-content:center;margin-top:6px"><button class="btn sm" data-g="pclear">${L('Empty the tray','Vider le plateau')}</button></div></div>`}
+function priceAdd(v){if(PR.busy||G.res)return;const rd=PR.rounds[PR.r];if(prSum()>=rd.p)return;PR.tray.push(v);PR.newK=PR.tray.length-1;sfx('coin');const tot=prSum();
+if(tot>rd.p){if(!PR.over){PR.mis++;PR.over=true;sfx('no')}}else PR.over=false;
+if(tot===rd.p){PR.busy=true;sfx('ok');renderGames();const t=document.querySelector('.pr-tag');if(t){const[x,y]=centre(t);burst(x,y,16)}later(1500,()=>{PR.r++;PR.tray=[];PR.over=false;PR.busy=false;PR.newK=-1;
+if(PR.r>=PR.rounds.length){const st=PR.mis<=1?3:PR.mis<=4?2:1;GM.best.price=Math.min(GM.best.price==null?99:GM.best.price,PR.mis);
+finish('price',st,{t:tier(st,3,2,['Counting champion!','Champion du compte !'],['Great counting!','Beau comptage !'],['Good job!','Bon travail !']),m:['You paid every price exactly. Counting coins is a real money skill.','Vous avez payé chaque prix exactement. Compter la monnaie est une vraie compétence d’argent.'],s:[['Too-many-coins mistakes','Fois où il y avait trop de pièces',PR.mis]]})}else renderGames()})}
+else renderGames()}
+function priceRemove(k){if(PR.busy||G.res)return;PR.tray.splice(k,1);PR.newK=-1;PR.over=prSum()>PR.rounds[PR.r].p;sfx('pop');renderGames()}
+
+/* ===== 4. Memory Match ===== */
+const MP=[['🪙','coin','pièce'],['🐷','piggy bank','tirelire'],['🌱','plant','plante'],['♻️','recycle','recycler'],['💡','light bulb','ampoule'],['🚰','water','eau'],['🛒','cart','chariot'],['🎁','gift','cadeau'],['🍎','apple','pomme'],['📚','books','livres'],['🚲','bike','vélo'],['🧺','basket','panier']];
+let MM={cards:[],open:[],done:0,moves:0,lock:false};
+function memInit(){const ps=shuf(MP.map((_,i)=>i)).slice(0,6);MM={cards:shuf(ps.flatMap(k=>[{k,t:'e'},{k,t:'w'}])),open:[],done:0,moves:0,lock:false}}
+function memHtml(){return `<div class="mm"><div class="cc-hud"><span class="chip">🎯 ${L('Moves','Coups')}${CLN()} <b id="mmM">${MM.moves}</b></span><span class="chip">✅ <b id="mmD">${MM.done}</b> / 6</span></div>
+<div class="mm-grid">${MM.cards.map((c,i)=>{const p=MP[c.k],show=MM.open.includes(i)||c.ok;return `<button class="mc${show?' open':''}${c.ok?' done':''}" data-g="mc" data-i="${i}" style="--i:${i}" aria-label="${show?L(p[1],p[2]):L('Hidden card','Carte cachée')+' '+(i+1)}"${c.ok?' disabled':''}><span class="mc-in"><span class="mc-b" aria-hidden="true">🍃</span><span class="mc-f ${c.t}">${c.t==='e'?`<span aria-hidden="true">${p[0]}</span>`:`<span>${L(p[1],p[2])}</span>`}</span></span></button>`}).join('')}</div>
+<p class="small" style="text-align:center">${L('Flip two cards. A picture and its word make a pair.','Retournez deux cartes. Une image et son mot forment une paire.')}</p></div>`}
+function memFlip(i,el){if(MM.lock||G.res||MM.cards[i].ok||MM.open.includes(i))return;MM.open.push(i);el.classList.add('open');sfx('flip');
+const p=MP[MM.cards[i].k];el.setAttribute('aria-label',L(p[1],p[2]));
+if(MM.open.length<2)return;MM.moves++;$('mmM').textContent=MM.moves;const[a,b]=MM.open,ca=MM.cards[a],cb=MM.cards[b];MM.lock=true;
+if(ca.k===cb.k){later(450,()=>{ca.ok=cb.ok=true;MM.done++;MM.open=[];MM.lock=false;sfx('ok');$('mmD').textContent=MM.done;document.querySelectorAll(`.mc[data-i="${a}"],.mc[data-i="${b}"]`).forEach(n=>{n.classList.add('done');n.disabled=true;const[x,y]=centre(n);burst(x,y,10)});
+if(MM.done===6)later(900,()=>{const m=MM.moves;GM.best.memory=Math.min(GM.best.memory==null?99:GM.best.memory,m);const st=m<=9?3:m<=13?2:1;
+finish('memory',st,{t:tier(st,3,2,['Memory master!','Maître de la mémoire !'],['Sharp memory!','Belle mémoire !'],['You found them all!','Vous les avez toutes trouvées !']),m:['You matched every picture with its word. Great for your memory and your vocabulary.','Vous avez associé chaque image à son mot. Parfait pour la mémoire et le vocabulaire.'],s:[['Moves','Coups',m],['Fewest moves','Moins de coups',GM.best.memory]]})})})}
+else later(950,()=>{[a,b].forEach(k=>{const n=document.querySelector(`.mc[data-i="${k}"]`);if(n){n.classList.remove('open');n.setAttribute('aria-label',L('Hidden card','Carte cachée')+' '+(k+1))}});MM.open=[];MM.lock=false})}
+
+/* ===== 5. Need or Want? (swipe cards) ===== */
+const NWP=[['🛒','Groceries for the week','L’épicerie de la semaine','need'],['🥾','Winter boots that fit','Des bottes d’hiver à la bonne pointure','need'],['✏️','School supplies','Des fournitures scolaires','need'],['🩺','A doctor’s visit when sick','Une visite chez le médecin quand on est malade','need'],['🧼','Soap for washing hands','Du savon pour se laver les mains','need'],['🧥','A warm coat for winter','Un manteau chaud pour l’hiver','need'],['💡','The electricity bill','La facture d’électricité','need'],['🚌','A bus pass for school','Un laissez-passer pour aller à l’école','need'],
+['🎮','A new video-game skin','Un nouvel habillage de jeu vidéo','want'],['🍬','Candy at the checkout','Des bonbons à la caisse','want'],['👟','A third pair of sneakers','Une troisième paire d’espadrilles','want'],['🧸','A toy because a friend has one','Un jouet parce qu’un ami en a un','want'],['📱','A fancy phone case','Une coque de téléphone extravagante','want'],['🥤','A giant slushie','Une énorme slush','want'],['🚲','A new bike when yours works fine','Un nouveau vélo alors que le vôtre roule bien','want'],['🕶️','Sunglasses like a movie star’s','Des lunettes de soleil de vedette','want']];
+let SW={q:[],i:0,score:0,res:[],busy:false};
+function swInit(){const n=shuf(NWP.filter(p=>p[3]==='need')).slice(0,5),w=shuf(NWP.filter(p=>p[3]==='want')).slice(0,5);SW={q:shuf([...n,...w]),i:0,score:0,res:[],busy:false}}
+function swHtml(){const it=SW.q[SW.i],nx=SW.q[SW.i+1];
+return `<div class="sw">${dots(SW.q.length,SW.res,SW.i)}<p class="small" style="text-align:center">${L('Swipe right for a need, left for a want. Or use the buttons or the arrow keys.','Glissez à droite pour un besoin, à gauche pour une envie. Ou utilisez les boutons ou les flèches du clavier.')}</p>
+<div class="sw-deck">${nx?`<div class="sw-card under" aria-hidden="true"><span class="e">${nx[0]}</span></div>`:''}<div class="sw-card" id="swCard"><span class="sw-stamp want" id="stW">${L('WANT','ENVIE')}</span><span class="sw-stamp need" id="stN">${L('NEED','BESOIN')}</span><span class="e" aria-hidden="true">${it[0]}</span><span class="n">${L(it[1],it[2])}</span>${sayBtn(L(it[1],it[2]))}</div></div>
+<div class="sw-btns"><button class="btn sw-w" data-g="nw">← ${L('Want','Envie')}</button><button class="btn primary" data-g="nd">${L('Need','Besoin')} →</button></div>
+<div class="result sd-fb" aria-live="polite" hidden></div></div>`}
+function swMount(){const c=$('swCard');if(!c)return;let d=null;const sN=$('stN'),sW=$('stW');
+c.addEventListener('pointerdown',e=>{if(SW.busy||e.target.closest('.say'))return;d={x:e.clientX,y:e.clientY};try{c.setPointerCapture(e.pointerId)}catch(x){}c.classList.add('drag')});
+c.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y*.4;c.style.translate=`${dx}px ${dy*.3}px`;c.style.rotate=`${clamp(dx*.06,-18,18)}deg`;sN.style.opacity=clamp(dx/90,0,1);sW.style.opacity=clamp(-dx/90,0,1);c.classList.toggle('lean-n',dx>20);c.classList.toggle('lean-w',dx<-20)});
+const end=e=>{if(!d)return;const dx=e.clientX-d.x;d=null;c.classList.remove('drag');if(e.type==='pointerup'&&Math.abs(dx)>90){swAnswer(dx>0?'need':'want')}else{c.style.transition='translate .35s cubic-bezier(.3,1.6,.5,1),rotate .35s';c.style.translate='0 0';c.style.rotate='0deg';sN.style.opacity=0;sW.style.opacity=0;c.classList.remove('lean-n','lean-w');later(380,()=>{c.style.transition=''})}};
+c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+function swAnswer(v){if(SW.busy||G.cur!=='swipe'||G.res)return;const it=SW.q[SW.i],ok=it[3]===v,c=$('swCard');SW.busy=true;SW.res[SW.i]=ok?1:0;if(ok){SW.score++;sfx('ok')}else sfx('no');
+if(c){const k=v==='need'?1:-1;c.classList.remove('drag');c.classList.add(v==='need'?'lean-n':'lean-w');(v==='need'?$('stN'):$('stW')).style.opacity=1;c.style.transition='translate .55s cubic-bezier(.5,0,.8,.4) .12s,rotate .55s .12s,opacity .45s .22s';c.style.translate=`${k*Math.min(innerWidth,520)}px -30px`;c.style.rotate=`${k*24}deg`;c.style.opacity='0'}
+const tip=it[3]==='need'?['A need keeps us healthy, safe or learning.','Un besoin nous garde en santé, en sécurité ou aux études.']:['A want is fun, but waiting a day helps us decide.','Une envie, c’est amusant, mais attendre une journée nous aide à décider.'];
+const fb={ok,en:(ok?'Yes! ':`Not quite. This one is a ${it[3]}. `)+tip[0],fr:(ok?'Oui ! ':`Pas tout à fait. C’est ${it[3]==='need'?'un besoin':'une envie'}. `)+tip[1]};
+const f=document.querySelector('.sd-fb');if(f){f.hidden=false;f.className='result sd-fb '+(ok?'good':'bad');f.textContent=fbTxt(fb)}
+if(ok){const[x,y]=centre(document.querySelector('.sw-deck'));burst(x,y,14)}
+later(ok?1100:2200,()=>{SW.i++;SW.busy=false;if(SW.i>=SW.q.length){const s=SW.score;GM.best.swipe=Math.max(GM.best.swipe||0,s);const st=tier(s,9,7,3,2,1);
+finish('swipe',st,{t:tier(st,3,2,['Smart spender!','Dépensier futé !'],['Great choices!','Beaux choix !'],['Good thinking!','Bonne réflexion !']),m:['A need keeps us safe, healthy or learning. A want can wait a day. That pause saves real money.','Un besoin nous garde en sécurité, en santé ou aux études. Une envie peut attendre une journée. Cette pause fait économiser de vrais sous.'],s:[['Correct answers','Bonnes réponses',s+' / '+SW.q.length],['Best score','Meilleur score',GM.best.swipe+' / '+SW.q.length]]})}else renderGames()})}
+document.addEventListener('keydown',e=>{if(G.res||e.target.matches('input,select,textarea'))return;
+if(G.cur==='swipe'){if(e.key==='ArrowRight'){swAnswer('need');e.preventDefault()}else if(e.key==='ArrowLeft'){swAnswer('want');e.preventDefault()}}
+else if(G.cur==='sort'&&'123'.includes(e.key)&&e.key){sortPick(SBINS[+e.key-1][0])}});
+
+/* ===== 6. Family Jar ===== */
+const ACTS=[['Turned off a light','J’ai éteint une lumière','💡'],['Used a refillable bottle','J’ai utilisé une gourde','🚰'],['Finished my plate (no waste)','J’ai fini mon assiette (zéro gaspillage)','🍽️'],['Chose a library book','J’ai choisi un livre à la bibliothèque','📚'],['Shared or swapped a toy','J’ai partagé ou échangé un jouet','🧸'],['Packed leftovers for lunch','J’ai apporté des restes pour le dîner','🥪'],['Walked or biked instead of riding','J’ai marché ou fait du vélo','🚲'],['Waited a day before asking to buy','J’ai attendu un jour avant de demander un achat','⏳']];
+let lastPct=0,lastCoins=0,jarDrop=false;
+const jarY=p=>136-clamp(p,0,1)*106;
+function jarSvg(prev){const d='M24 30h72a10 10 0 0 1 10 10v82a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20V40a10 10 0 0 1 10-10z';return `<svg class="jarsvg" viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="jc"><path d="${d}"/></clipPath><linearGradient id="jg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE17A"/><stop offset="1" stop-color="#FFC93C"/></linearGradient></defs><g clip-path="url(#jc)"><rect width="120" height="150" fill="#CDE8F0" fill-opacity=".4"/><g class="jfill" id="jfill" style="transform:translateY(${jarY(prev)}px)"><g class="wavep"><path d="M-60 6q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0v150H-60z" fill="url(#jg)"/></g></g></g><path d="${d}" fill="none" stroke="#14403A" stroke-width="5"/><rect x="20" y="16" width="80" height="16" rx="8" fill="#FFD25A" stroke="#DDAE2C" stroke-width="3"/></svg>`}
+const jarStars=()=>{const j=state.jar;return j.coins>=j.goal?3:j.coins>=Math.max(2,Math.ceil(j.goal/2))?2:j.coins>=3?1:0};
+function jarHtml(){const j=state.jar,lv=j.coins>=25?['Tree','Arbre','🌳']:j.coins>=10?['Sprout','Pousse','🌿']:['Seed','Graine','🌱'],drop=jarDrop;jarDrop=false;
+return `<div class="jr"><div class="jr-l"><div class="jr-jar">${jarSvg(lastPct)}${drop?'<i class="dropc" aria-hidden="true">🪙</i>':''}</div><div class="big" style="text-align:center">${lv[2]} <span id="coinN">${lastCoins}</span> ${L('coins','pièces')}</div><p class="small" style="text-align:center">${L('Level','Niveau')}${CLN()} ${L(lv[0],lv[1])}<br>${L('Real money to set aside','Argent réel à mettre de côté')}${CLN()} <b>${mc(j.coins*j.val,state.cur)}</b></p>${j.coins>=j.goal?`<div class="result pop" style="text-align:center">🎉 ${L('Goal reached! Time to celebrate.','Objectif atteint ! C’est le temps de célébrer.')}</div>`:''}</div>
+<div class="jr-r"><p class="small">${L('Tap a habit each time you do it. Every tap adds a coin. The family sets aside the real money.','Touchez une habitude chaque fois que vous la faites. Chaque touche ajoute une pièce. La famille met de côté le vrai argent.')}</p>
+<div class="jr-acts">${ACTS.map((a,i)=>`<button class="act" data-g="jcoin" data-i="${i}"><span class="e" aria-hidden="true">${a[2]}</span> ${L(a[0],a[1])} <b>+1</b></button>`).join('')}</div>
+<div class="row2"><div><label for="jgoal">${L('Goal (coins)','Objectif (pièces)')}</label><input id="jgoal" type="number" min="1" value="${j.goal}"></div><div><label for="jval">${L('1 coin is worth ($)','1 pièce vaut ($)')}</label><input id="jval" type="number" min="0" step=".05" value="${j.val}"></div></div>
+<div class="actions"><button class="btn sm" data-g="jreset">${L('Start over','Recommencer')}</button></div></div></div>`}
+function jarMount(bump){const j=state.jar,pct=Math.min(1,j.coins/Math.max(1,j.goal)),f=$('jfill'),n=$('coinN'),to=Math.round(j.coins);
+if(n){n._v=lastCoins;countTo(n,to,v=>String(Math.round(v)),RM||lastCoins===to?0:450)}
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(f)f.style.transform=`translateY(${jarY(pct)}px)`}));lastPct=pct;lastCoins=to;
+if(bump){const c=document.querySelector('.jr-jar');if(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}}
+function jarAdd(i,el){const j=state.jar,[x,y]=centre(el);j.coins++;jarDrop=true;GM.stars.jar=Math.max(gst('jar'),jarStars());persist();sfx('coin');renderGames(true);burst(x,y,10);if(j.coins===j.goal){confetti(90);sfx('win');toast(L('Goal reached! 🎉','Objectif atteint ! 🎉'))}}
+
+const GAMES={sort:{init:sortInit,html:sortHtml,mount:sortMount},catch:{init:ccInit,html:ccHtml,mount:ccMount},price:{init:priceInit,html:priceHtml},memory:{init:memInit,html:memHtml},swipe:{init:swInit,html:swHtml,mount:swMount},jar:{init:()=>{},html:jarHtml,mount:jarMount}};
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-g]');if(!el)return;const a=el.dataset.g;
+G.kb=e.detail===0;if(G.kb)G.focus=`[data-g="${a}"]${el.dataset.v?`[data-v="${el.dataset.v}"]`:''}${el.dataset.b?`[data-b="${el.dataset.b}"]`:''}${el.dataset.i&&a!=='mc'?`[data-i="${el.dataset.i}"]`:''}`;
+if(a==='play')startGame(el.dataset.id,true);else if(a==='home')leaveGame();else if(a==='again')startGame(G.cur);
+else if(a==='snd'){GM.snd=!GM.snd;persist();renderGames();if(GM.snd)sfx('pop')}
+else if(a==='say')speakText(el.dataset.t);
+else if(a==='bin')sortPick(el.dataset.b);
+else if(a==='cstart')ccStart();
+else if(a==='coin')priceAdd(+el.dataset.v);else if(a==='tray')priceRemove(+el.dataset.k);else if(a==='pclear'){if(!PR.busy){PR.tray=[];PR.over=false;PR.newK=-1;renderGames()}}
+else if(a==='mc')memFlip(+el.dataset.i,el);
+else if(a==='nd')swAnswer('need');else if(a==='nw')swAnswer('want');
+else if(a==='jcoin')jarAdd(+el.dataset.i,el);
+else if(a==='jreset'){state.jar.coins=0;persist();renderGames()}});
+
+
+/* ---- Plans ---- */
+function renderPlans(){const c=state.cur;$('curBar').innerHTML=`<div class="seg" role="group" aria-label="${L('Currency','Devise')}"><button data-act="cur" data-c="CAD" aria-pressed="${c==='CAD'}">CAD</button><button data-act="cur" data-c="USD" aria-pressed="${c==='USD'}">USD</button></div>`;
+let h=`<div class="card plan lift rv in" style="--i:0"><span class="pillt">${L('Free','Gratuit')}</span><h3 style="margin-top:12px">${L('Starter','Départ')}</h3><div class="price">${mc(0,c)}</div><div class="tax">&nbsp;</div><ul><li>${L('Calculator, tracker and 30-day challenge','Calculateur, suivi et défi de 30 jours')}</li><li>${L('Savings games for the whole family','Jeux d’épargne pour toute la famille')}</li><li>${L('Free coach preview','Aperçu gratuit du coach')}</li></ul><a class="btn" href="#tools">${L('Start free','Commencer gratuitement')}</a><button class="btn" style="margin-top:10px" data-act="vid">${IC.play} ${L('Watch the free preview','Voir l’aperçu gratuit')}</button></div>`;
+['coach','toolkit'].forEach((id,k)=>{const p=PL[id],sub=p.p[c],own=state.member&&(state.member.plan===id||(state.member.plan==='toolkit'&&id==='coach'));
+h+=`<div class="card plan lift rv in${id==='toolkit'?' featured':''}" style="--i:${k+1}">${id==='toolkit'?`<span class="badge">${L('Most complete','Le plus complet')}</span>`:''}<span class="pillt">Premium</span><h3 style="margin-top:12px">${L(p.n[0],p.n[1])}</h3><div class="price">${mc(sub,c)}</div><div class="tax">${L('+ 15% taxes =','+ 15 % de taxes =')} <b>${mc(r2(sub*(1+TAX)),c)}</b> · ${L('one-time payment','paiement unique')}</div><ul>${planItems(id).map(x=>`<li>${L(x[0],x[1])}</li>`).join('')}</ul>${own?`<button class="btn" data-act="vid" data-full="1">${IC.play} ${L('Watch the lesson','Voir la leçon')}</button>`:`<button class="btn primary shine" data-act="buy" data-plan="${id}">${L('Choose this plan','Choisir ce plan')}</button>`}</div>`});
+$('plans').innerHTML=fin(h);$('planNote').textContent=L('Prices are test prices and may change. Taxes are shown at 15%; your payment provider confirms the final amount at checkout.',nb('Les prix sont des prix d’essai et peuvent changer. Les taxes sont affichées à 15 % ; votre fournisseur de paiement confirme le montant final au moment du paiement.'))}
+
+/* ---- Header button ---- */
+function renderHead(){const m=state.member;$('signin').textContent=m?'✓ '+m.email.split('@')[0]:L('Sign in','Se connecter')}
+
+/* ---- Dialogs: checkout + sign-in ---- */
+function ckHtml(){const p=PL[vs.plan],c=state.cur,sub=p.p[c],tax=r2(sub*TAX),tot=r2(sub+tax),pm=vs.pm||'card',lk=linkFor(vs.plan,c,pm);
+const M=[['card','💳',L('Credit or debit card','Carte de crédit ou de débit')],['wallet','📱','Apple Pay / Google Pay'],['paypal','🅿️','PayPal']];
+const go=lk?`<a class="btn primary shine block" data-act="go" href="${lk}" target="_blank" rel="noopener noreferrer" style="margin-top:10px">🔒 ${L('Continue to secure payment','Continuer vers le paiement sécurisé')}</a>`:`<button class="btn primary shine block" data-act="go" style="margin-top:10px">🔒 ${L('Try the demo purchase (no payment)','Essayer l’achat de démonstration (sans paiement)')}</button>`;
+return `<div class="dl"><button class="x" data-act="close" aria-label="${L('Close','Fermer')}">×</button><h3 id="dlgT" style="margin-right:36px">${L(p.n[0],p.n[1])}</h3><div class="seg" role="group" aria-label="${L('Currency','Devise')}" style="margin-top:10px"><button data-act="cur" data-c="CAD" aria-pressed="${c==='CAD'}">CAD</button><button data-act="cur" data-c="USD" aria-pressed="${c==='USD'}">USD</button></div>
+<div class="sum"><div><span>${L('Subtotal','Sous-total')}</span><span>${mc(sub,c)}</span></div><div><span>${L('Taxes (15%)','Taxes (15 %)')}</span><span>${mc(tax,c)}</span></div><div class="tot"><span>Total</span><span>${mc(tot,c)}</span></div></div>
+<label for="pb">${L('How much could you save per week? (your own guess)','Combien pourriez-vous économiser par semaine ? (votre estimation)')}</label><input id="pb" type="number" min="0" step=".5" value="${vs.pb||''}" placeholder="10"><div class="small" id="pbR" aria-live="polite" style="margin-top:6px"></div>
+<fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font:600 .95rem var(--f-d);color:var(--head)">${L('Payment method','Mode de paiement')}</legend>${M.map(m=>`<label class="pm" style="font-family:var(--f-b);margin:7px 0;color:var(--ink)"><input type="radio" name="pm" value="${m[0]}" ${pm===m[0]?'checked':''}> <span>${m[1]}</span> ${m[2]}</label>`).join('')}</fieldset>
+<label for="em">${L('Email (for your receipt and access)','Courriel (pour votre reçu et votre accès)')}</label><input id="em" type="email" autocomplete="email" value="${vs.em||''}" placeholder="you@example.com">
+${lk?'':`<div class="demo">${L('Demo mode: no payment is taken. Add your payment link in the owner card to go live.','Mode démo : aucun paiement n’est prélevé. Ajoutez votre lien de paiement dans la carte du propriétaire pour passer en production.')}</div>`}
+${go}
+<p class="note" style="margin-top:12px">${L('You pay on your provider’s secure page. Card numbers are never typed into, or stored on, this site.','Vous payez sur la page sécurisée de votre fournisseur. Les numéros de carte ne sont jamais saisis sur ce site ni conservés par celui-ci.')}</p></div>`}
+function pbUpdate(){const r=$('pbR');if(!r)return;const v=+vs.pb,p=PL[vs.plan],tot=r2(p.p[state.cur]*(1+TAX));r.textContent=v>0?fin(L(`At that pace, this plan could pay for itself in about ${weeks(tot/v)}. It’s an estimate, not a guarantee.`,`À ce rythme, ce plan pourrait se rentabiliser en environ ${weeks(tot/v)}. C’est une estimation, pas une garantie.`)):''}
+function siHtml(){const m=state.member,acct=CONFIG.accountUrl||saved.account;
+return `<div class="dl"><button class="x" data-act="close" aria-label="${L('Close','Fermer')}">×</button><h3 id="dlgT" style="margin-right:36px">${m?L('Your member access','Votre accès membre'):L('Member sign-in','Connexion des membres')}</h3>`+(m?`<p style="margin-top:10px">${m.email}<br><b>${L(PL[m.plan].n[0],PL[m.plan].n[1])}</b>${m.demo?' · '+L('demo','démo'):''}</p><div class="actions"><button class="btn primary" data-act="vid" data-full="1">${IC.play} ${L('Watch the lesson','Voir la leçon')}</button>${acct?`<a class="btn" href="${acct}" target="_blank" rel="noopener noreferrer">${L('Manage billing','Gérer la facturation')}</a>`:''}<button class="btn" data-act="signout">${L('Sign out','Se déconnecter')}</button></div>`
+:`<p class="small" style="margin-top:8px">${L('Use the email and access code from your purchase receipt.','Utilisez le courriel et le code d’accès de votre reçu d’achat.')}</p><label for="siE">${L('Email','Courriel')}</label><input id="siE" type="email" autocomplete="email"><label for="siC">${L('Access code','Code d’accès')}</label><input id="siC" autocomplete="off">${hasLinks()?'':`<div class="demo">${L('Demo mode: the code is DEMO.','Mode démo : le code est DEMO.')}</div>`}<button class="btn primary block" data-act="unlock" style="margin-top:12px">${L('Unlock','Déverrouiller')}</button>`)+`<p class="note" style="margin-top:12px">${L('Member access is saved on this device only. Protecting paid content for real needs a provider or server that checks purchases.','L’accès membre est enregistré sur cet appareil seulement. Protéger réellement un contenu payant exige un fournisseur ou un serveur qui vérifie les achats.')}</p></div>`}
+
+/* ---- The coach in her office (SVG) ---- */
+const HAIRB='<path d="M232 152C228 104 250 90 270 90s42 14 38 62c2 22 0 38-6 50H238c-6-12-8-28-6-50z" fill="#2A1A17"/>';
+const TORSO='<path d="M200 262L204 232C206 210 218 202 240 198L262 194H278L300 198C322 202 334 210 336 232L340 262Z" fill="#EE6F57"/><path d="M258 194H282L270 238Z" fill="#fff"/><path d="M238 199L258 194L270 238L248 224Z" fill="#D4553F"/><path d="M302 199L282 194L270 238L292 224Z" fill="#D4553F"/><path d="M258 197Q270 214 282 197" fill="none" stroke="#FFD25A" stroke-width="2.4" stroke-linecap="round"/><circle cx="270" cy="214" r="3.5" fill="#FFD25A"/><path d="M242 190Q232 214 244 232Q250 214 252 194z" fill="#2A1A17"/><path d="M298 190Q308 214 296 232Q290 214 288 194z" fill="#2A1A17"/>';
+const HEAD='<circle cx="270" cy="100" r="16" fill="#2A1A17"/><path d="M257 172H283V196Q270 207 257 196Z" fill="#C48A60"/><circle cx="237" cy="154" r="6.5" fill="#D8A075"/><circle cx="303" cy="154" r="6.5" fill="#D8A075"/><circle cx="237" cy="163" r="2.6" fill="#FFD25A"/><circle cx="303" cy="163" r="2.6" fill="#FFD25A"/><ellipse cx="270" cy="150" rx="33" ry="38" fill="#D8A075"/><path d="M236 150C234 112 254 100 272 101C292 102 306 118 304 150C298 134 292 124 280 120C268 132 250 136 236 150z" fill="#2A1A17"/><path d="M253 140Q260 135 267 139M273 139Q280 135 287 140" stroke="#2A1A17" stroke-width="2.6" fill="none" stroke-linecap="round"/><g class="co-blink"><ellipse cx="260" cy="152" rx="4.2" ry="4.8" fill="#2A1A17"/><circle cx="261.4" cy="150.4" r="1.4" fill="#fff"/></g><g class="co-blink"><ellipse cx="280" cy="152" rx="4.2" ry="4.8" fill="#2A1A17"/><circle cx="281.4" cy="150.4" r="1.4" fill="#fff"/></g><path d="M270 156Q266 165 271 166" fill="none" stroke="#B9835C" stroke-width="2.2" stroke-linecap="round"/><circle cx="250" cy="166" r="6" fill="#F08A7A" opacity=".35"/><circle cx="290" cy="166" r="6" fill="#F08A7A" opacity=".35"/><path class="co-m-c" d="M260 173Q270 182 280 173" fill="none" stroke="#8A3B35" stroke-width="3" stroke-linecap="round"/><g class="co-m-o"><path d="M261 172Q270 190 279 172Z" fill="#7A2F2A"/><path d="M265 181Q270 185 275 181Q270 178 265 181Z" fill="#E8837A"/></g>';
+const avatar=()=>coachPhoto()?`<img src="${coachPhoto()}" alt="">`:`<svg viewBox="214 84 112 118" aria-hidden="true"><rect x="214" y="84" width="112" height="118" fill="#CBE3D6"/>${HAIRB}${TORSO}${HEAD}</svg>`;
+const illus=()=>`<g class="co-breathe"><rect x="206" y="168" width="128" height="106" rx="34" fill="#32564C"/>${HAIRB}<polyline points="226,216 213,262" fill="none" stroke="#EE6F57" stroke-width="26" stroke-linecap="round"/>${TORSO}<g>${HEAD}</g><g class="co-arm" id="%Larm"><polyline points="320,216 352,246 394,212" fill="none" stroke="#EE6F57" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="398" cy="207" r="11" fill="#D8A075"/><path d="M404 200l9-10" stroke="#D8A075" stroke-width="7" stroke-linecap="round"/></g></g>`;
+const B=(f,c,x)=>`<g class="bt ${c}" data-f="${f}">${x}</g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#FFD25A" stroke="#DDAE2C" stroke-width="2.5"/>`;
+const chk=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#2E9E5B" stroke="#fff" stroke-width="3"/><path d="M${x-5} ${y}l4 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const BD=[
+()=>'<path d="M416 182H548" stroke="#CFDCD3" stroke-width="3" stroke-linecap="round"/>'+B(.06,'gr','<rect x="424" y="152" width="24" height="26" rx="5" fill="#F2B84B"/>')+B(.13,'gr','<rect x="454" y="134" width="24" height="44" rx="5" fill="#F29E4C"/>')+B(.2,'gr','<rect x="484" y="112" width="24" height="66" rx="5" fill="#EE7B53"/>')+B(.27,'gr','<rect x="514" y="88" width="24" height="90" rx="5" fill="#E5533D"/>')
++B(.36,'','<circle cx="580" cy="102" r="17" fill="#FFD25A" stroke="#DDAE2C" stroke-width="3"/><text x="580" y="109" text-anchor="middle" class="co-t" font-size="20" fill="#14403A">$</text>')
++B(.62,'','<rect x="556" y="140" width="50" height="40" rx="10" fill="#2F7A57"/><path d="M556 151h50" stroke="#1F5F45" stroke-width="3"/><rect x="584" y="156" width="22" height="14" rx="6" fill="#9BD770"/><circle cx="591" cy="163" r="2.8" fill="#14403A"/>')+B(.82,'',chk(604,140)),
+()=>B(.04,'','<rect x="436" y="84" width="96" height="102" rx="9" fill="#fff" stroke="#C8D6CE" stroke-width="2.5"/>')+[100,116,132,148].map((y,k)=>B([.22,.32,.42,.52][k],'',`<rect x="446" y="${y}" width="40" height="7" rx="3.5" fill="#CDE8F0"/><rect x="496" y="${y}" width="26" height="7" rx="3.5" fill="#FFD25A"/>`)).join('')+B(.6,'','<rect x="446" y="168" width="76" height="9" rx="4.5" fill="#14403A"/>')
++B(.78,'','<circle cx="568" cy="118" r="24" fill="#CDE8F0" fill-opacity=".6" stroke="#14403A" stroke-width="6"/><path d="M586 137l20 20" stroke="#14403A" stroke-width="9" stroke-linecap="round"/><path d="M557 112q4-8 12-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'),
+()=>B(.1,'','<rect x="414" y="86" width="92" height="56" rx="9" fill="#fff" stroke="#C8D6CE" stroke-width="2.5"/><rect x="414" y="86" width="92" height="16" rx="9" fill="#EE6F57"/><rect x="414" y="94" width="92" height="8" fill="#EE6F57"/>')+[432,450,468,486].map((x,k)=>B([.34,.4,.46,.52][k],'',coin(x,124,8))).join('')
++B(.56,'','<rect x="522" y="86" width="64" height="64" rx="14" fill="#CDE8F0"/><g stroke="#3E9FC7" stroke-width="4" stroke-linecap="round"><path d="M554 98v40M537 108l34 20M571 108l-34 20"/></g>')+B(.85,'','<rect x="458" y="156" width="96" height="36" rx="10" fill="#2E9E5B"/><rect x="458" y="156" width="96" height="12" rx="6" fill="#6CC070"/><path d="M492 156v-6a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v6" stroke="#14403A" stroke-width="3.5" fill="none"/><rect x="500" y="167" width="12" height="8" rx="3" fill="#FFD25A"/>'),
+()=>B(.16,'','<rect x="418" y="160" width="64" height="20" rx="5" fill="#E5533D"/>')+B(.22,'','<rect x="424" y="140" width="56" height="20" rx="5" fill="#FFD25A"/>')+B(.28,'','<rect x="420" y="120" width="60" height="20" rx="5" fill="#2E9E5B"/>')
++B(.4,'','<g fill="none" stroke="#14403A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M510 112A21 21 0 0 1 547 104"/><path d="M546 124A21 21 0 0 1 509 132"/><path d="M539 96l9 8-11 5"/><path d="M517 140l-9-8 11-5"/></g>')
++B(.5,'','<path d="M584 128h28l-3 40h-22z" fill="#9BD770"/><path d="M590 128a8 8 0 0 1 16 0" stroke="#14403A" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
++B(.66,'','<path d="M498 174l32-26 32 26v16h-64z" fill="#fff" stroke="#14403A" stroke-width="3.5" stroke-linejoin="round"/><rect x="522" y="172" width="16" height="18" rx="3" fill="#CDE8F0"/>')+B(.82,'',chk(568,152)),
+()=>B(.16,'','<path d="M524 108h60a8 8 0 0 1 8 8v60a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14v-60a8 8 0 0 1 8-8z" fill="#CDE8F0" fill-opacity=".55" stroke="#14403A" stroke-width="4"/><rect x="520" y="98" width="68" height="12" rx="6" fill="#FFD25A" stroke="#DDAE2C" stroke-width="2.5"/>')
++B(.37,'','<circle cx="452" cy="146" r="22" fill="#F6C99A"/><path d="M430 142a22 22 0 0 1 44 0c-8-6-14-8-22-8s-14 2-22 8z" fill="#5A3A2A"/><circle cx="444" cy="148" r="2.8" fill="#14403A"/><circle cx="460" cy="148" r="2.8" fill="#14403A"/><path d="M444 156q8 7 16 0" stroke="#14403A" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
++B(.44,'','<text x="452" y="108" text-anchor="middle" class="co-t" font-size="20" fill="#E5533D">+1</text>')
++B(.43,'dr',coin(538,176))+B(.5,'dr',coin(556,176))+B(.58,'dr',coin(574,176))+B(.66,'dr',coin(547,160))+B(.72,'dr',coin(565,160))
++B(.8,'','<path d="M496 96l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#FFD25A" stroke="#DDAE2C" stroke-width="2.5" stroke-linejoin="round"/>'),
+()=>[92,120,148,176].map((y,k)=>`<rect x="424" y="${y}" width="24" height="24" rx="7" fill="#fff" stroke="#9BD770" stroke-width="3"/><rect x="458" y="${y+8}" width="${[84,64,76,56][k]}" height="9" rx="4.5" fill="#CDE8F0"/>`).join('')
++[[92,.3],[120,.55],[148,.78]].map(([y,f])=>B(f,'',`<path d="M429 ${y+12}l6 6 11-12" stroke="#2E9E5B" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)).join('')
++'<path d="M562 168h36l-5 24h-26z" fill="#EE6F57"/>'+B(.4,'gr','<path d="M580 168V130" stroke="#2E9E5B" stroke-width="5" stroke-linecap="round"/>')+B(.6,'','<path d="M580 140c0-14 8-22 22-22 0 14-8 22-22 22z" fill="#9BD770"/>')+B(.8,'','<path d="M580 150c0-12-6-18-18-18 0 12 6 18 18 18z" fill="#6CC070"/>')];
+const SC=[
+{c:['Why it matters','Pourquoi agir'],s:['Why it matters','Pourquoi agir'],x:['Prices keep rising. You can’t control them, but you can control what leaves your wallet.','Les prix continuent de monter. Vous ne les contrôlez pas, mais vous contrôlez ce qui sort de votre portefeuille.']},
+{c:['Look','Observer'],s:['1 · Look','1 · Observer'],x:['Step 1: Look. Write down where your money goes for one week. What you can see, you can change.','Étape 1 : Observer. Notez où va votre argent pendant une semaine. Ce que vous voyez, vous pouvez le changer.']},
+{c:['Waste less food','Moins de gaspillage'],s:['2 · Less food waste','2 · Moins de gaspillage'],x:['Step 2: Waste less food. Plan a few dinners, freeze what you won’t use, and eat the leftovers.','Étape 2 : Gaspiller moins de nourriture. Planifiez quelques soupers, congelez ce que vous n’utiliserez pas et mangez les restes.']},
+{c:['Borrow and swap','Emprunter et échanger'],s:['3 · Borrow and swap','3 · Emprunter, échanger'],x:['Step 3: Borrow, swap, reuse. Before buying, ask: do we already own something that does the job?','Étape 3 : Emprunter, échanger, réutiliser. Avant d’acheter, demandez-vous : avons-nous déjà quelque chose qui fait l’affaire ?']},
+{c:['Make it a game','En faire un jeu'],s:['4 · Make it a game','4 · En faire un jeu'],x:['Step 4: Make it a game. Kids earn coins for money-smart habits, and the family fills a jar together.','Étape 4 : En faire un jeu. Les enfants gagnent des pièces pour de bonnes habitudes et la famille remplit une tirelire ensemble.']},
+{c:['Your turn','À vous de jouer'],s:['Your turn','À vous de jouer'],x:['Your turn. Pick one habit this week, track it, then add the next. Small steps add up.','À vous de jouer. Choisissez une habitude cette semaine, suivez-la, puis ajoutez la suivante. Les petits pas s’additionnent.']}];
+const FREE=2;
+const welcome=()=>['#FFD25A','#9BD770','#6FC3E0','#F4A58A','#F2C14E','#B5E48C'].map((c,i)=>{const x=450+(i%3)*58,y=112+Math.floor(i/3)*56;return `<g class="dotp" style="--i:${i}"><circle cx="${x}" cy="${y}" r="21" fill="${c}"/><text x="${x}" y="${y+7}" text-anchor="middle" class="co-t" font-size="20" fill="#14403A">${i+1}</text></g>`}).join('');
+function coachSVG(p,mode){const n=CONFIG.coach.name,ph=coachPhoto(),page=mode==='page',tt=page?L('Save money in 6 steps','Économiser en 6 étapes'):'';
+const fig=ph?`<g class="co-breathe"><rect x="206" y="84" width="128" height="184" rx="22" fill="#fff"/><image href="${ph}" x="210" y="88" width="120" height="176" preserveAspectRatio="xMidYMid slice" clip-path="url(#${p}ph)"/><rect x="206" y="84" width="128" height="184" rx="22" fill="none" stroke="#14403A" stroke-width="4"/><g class="co-arm" id="${p}arm" style="display:none"></g></g>`:illus().replace('%L',p);
+const bub=page?`<g class="co-bubble"><path d="M70 94h132a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14h-14l22 18-40-18H70a14 14 0 0 1-14-14v-18a14 14 0 0 1 14-14z" fill="#fff" stroke="#14403A" stroke-width="3"/><text x="136" y="124" text-anchor="middle" class="co-t" font-size="16" fill="#14403A">${nb(L('Hi, I’m '+n+'!','Moi, c’est '+n+' !'))}</text></g>`:'';
+return `<svg id="${p}svg" viewBox="0 0 640 360" role="img" aria-label="${L('Coach '+n+' at her desk in a sunny office','La coach '+n+' à son bureau, dans un bureau ensoleillé')}"><defs><linearGradient id="${p}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5EE"/><stop offset="1" stop-color="#CBE3D6"/></linearGradient><linearGradient id="${p}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD6F0"/><stop offset="1" stop-color="#E4F6FF"/></linearGradient><linearGradient id="${p}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3AD74"/><stop offset="1" stop-color="#CC9059"/></linearGradient><clipPath id="${p}c"><rect x="44" y="52" width="142" height="142" rx="3"/></clipPath><clipPath id="${p}ph"><rect x="210" y="88" width="120" height="176" rx="18"/></clipPath></defs>
+<rect width="640" height="360" fill="url(#${p}w)"/><rect y="236" width="640" height="30" fill="#BBD7C7" opacity=".5"/>
+<rect x="36" y="44" width="158" height="158" rx="8" fill="#fff"/><g clip-path="url(#${p}c)"><rect x="44" y="52" width="142" height="142" fill="url(#${p}s)"/><circle class="co-glow" cx="150" cy="92" r="30" fill="#FFE9A8"/><circle cx="150" cy="92" r="15" fill="#FFD25A"/><g class="co-cloud"><ellipse cx="60" cy="86" rx="22" ry="8" fill="#fff"/><ellipse cx="76" cy="79" rx="14" ry="9" fill="#fff"/><ellipse cx="48" cy="82" rx="12" ry="7" fill="#fff"/></g><path d="M44 172Q80 138 116 160T186 150V194H44Z" fill="#6CC070"/><path d="M44 186Q90 162 140 180T186 174V194H44Z" fill="#3E9F5B"/><rect x="66" y="150" width="6" height="26" fill="#8B5A3C"/><circle cx="69" cy="144" r="15" fill="#2E8B57"/></g><path d="M115 52V194M44 123H186" stroke="#fff" stroke-width="6"/><rect x="36" y="44" width="158" height="158" rx="8" fill="none" stroke="#B9CFC4" stroke-width="3"/><path class="co-curt" d="M36 44H70Q62 120 68 204H36Z" fill="#FFE29A"/><path class="co-curt" style="transform-origin:194px 44px" d="M194 44H160Q168 120 162 204H194Z" fill="#FFE29A"/><rect x="28" y="200" width="174" height="9" rx="4" fill="#fff" stroke="#B9CFC4" stroke-width="2"/>
+<g transform="translate(304 56)"><circle r="25" fill="#14403A"/><circle r="21" fill="#fff"/><path d="M0-18V-14M18 0H14M0 18V14M-18 0H-14" stroke="#14403A" stroke-width="2" stroke-linecap="round"/><path d="M0 0L-9-10M0 0L11-8" stroke="#14403A" stroke-width="3" stroke-linecap="round"/><g class="co-sec"><path d="M0 4V-16" stroke="#EE6F57" stroke-width="1.6" stroke-linecap="round"/></g><circle r="2.6" fill="#14403A"/></g>
+<rect x="388" y="30" width="240" height="184" rx="14" fill="#22332F"/><rect x="396" y="38" width="224" height="168" rx="9" fill="#FBFEFA"/><path d="M396 70V47a9 9 0 0 1 9-9h206a9 9 0 0 1 9 9v23z" fill="#14403A"/><circle cx="608" cy="54" r="3.5" fill="#9BD770"/><text id="${p}bt" x="410" y="60" class="co-t" font-size="14" fill="#fff">${page?tt:''}</text><g id="${p}bd" class="co-bd in">${page?welcome():''}</g>
+${fig}${bub}
+<rect y="262" width="640" height="16" fill="url(#${p}d)"/><rect y="278" width="640" height="82" fill="#B4763F"/><rect y="262" width="640" height="3" fill="#F0C896" opacity=".7"/><path d="M0 298H640" stroke="#9D6333" stroke-width="2" opacity=".5"/>
+<g class="co-plant"><path d="M84 248C70 222 60 208 54 194C74 200 86 220 84 248z" fill="#2E9E5B"/><path d="M84 248C86 216 96 198 108 184C112 208 100 232 84 248z" fill="#6CC070"/><path d="M84 248C66 238 52 232 40 234C52 222 70 228 84 248z" fill="#3E9F5B"/><path d="M84 248C100 234 112 230 124 234C114 220 98 224 84 248z" fill="#6CC070"/></g><path d="M62 246h44l-5 20H67z" fill="#D9694C"/><rect x="58" y="242" width="52" height="8" rx="4" fill="#E58365"/>
+<rect x="228" y="244" width="84" height="24" rx="7" fill="#14403A"/><text x="270" y="261" text-anchor="middle" class="co-t" font-size="13" fill="#FFD25A">Coach ${n}</text>
+<rect x="346" y="236" width="28" height="26" rx="7" fill="#fff"/><path d="M374 242h5a6 6 0 0 1 0 12h-5" fill="none" stroke="#fff" stroke-width="4"/><rect x="346" y="245" width="28" height="5" fill="#9BD770"/><path class="co-steam" d="M354 230q-5-8 0-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path class="co-steam b" d="M365 230q-5-8 0-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="470" y="224" width="42" height="38" rx="8" fill="#fff" fill-opacity=".6" stroke="#14403A" stroke-width="3"/><rect x="466" y="216" width="50" height="10" rx="5" fill="#FFD25A" stroke="#DDAE2C" stroke-width="2"/><g fill="#FFD25A" stroke="#DDAE2C" stroke-width="2"><circle cx="482" cy="254" r="7"/><circle cx="498" cy="254" r="7"/><circle cx="490" cy="242" r="7"/></g></svg>`}
+function renderCoach(){const n=CONFIG.coach.name,m=isMember();
+$('coachStage').innerHTML=fin(coachSVG('P','page')+`<button class="btn primary playbig shine" data-act="vid">${IC.play} ${m?L('Watch the full lesson','Voir la leçon complète'):L('Watch the free preview','Voir l’aperçu gratuit')}</button>`);
+$('coachText').innerHTML=fin(`<p style="font-size:1.12rem">${L(`${n} is a money coach for busy families. In about a minute she walks you through six simple steps: where your money goes, how to waste less food, how to borrow and swap, and how to turn saving into a family game.`,`${n} est une coach en économies pour les familles occupées. En une minute environ, elle vous guide à travers six étapes simples : où va votre argent, comment gaspiller moins de nourriture, comment emprunter et échanger, et comment transformer l’épargne en jeu de famille.`)}</p>
+<ul class="steps6">${SC.map((s,i)=>`<li><b>${i+1}</b>${L(s.c[0],s.c[1])}</li>`).join('')}</ul>
+<div class="actions"><button class="btn primary" data-act="vid">${IC.play} ${m?L('Watch the full lesson','Voir la leçon complète'):L('Watch the free preview','Voir l’aperçu gratuit')}</button>${m?'':`<a class="btn" href="#premium">${L('See the plans','Voir les plans')}</a>`}</div>
+<p class="note" style="margin-top:12px">${m?L('Your full lesson is unlocked.','Votre leçon complète est déverrouillée.'):L('The free preview covers the first 2 steps. The full lesson is part of the Coach plan.','L’aperçu gratuit couvre les 2 premières étapes. La leçon complète fait partie du plan Coach.')}</p>`)}
+
+/* ---- Lesson player: captions, beats, mouth and progress all follow one clock ---- */
+const WB=140,WC=40,PAUSE={'.':280,'!':280,'?':280,':':220,';':160,',':120},LEAD=650,TAIL=1000,SPEEDS=[.75,1,1.25,1.5];
+function prep(i){const raw=L(SC[i].x[0],SC[i].x[1]),w=(lang==='fr'?nb(raw):raw).split(' ');let c=0;const cum=w.map(x=>{const s=c;c+=WB+WC*x.replace(/[^\p{L}\p{N}]/gu,'').length+(PAUSE[x.slice(-1)]||0);return s});return{w,cum,total:c,dur:LEAD+c+TAIL}}
+const fmtDur=ms=>{const s=Math.round(ms/5000)*5,m=Math.floor(s/60),r=s%60;return lang==='fr'?(m?m+' min ':'')+(r?r+' s':''):(m?m+' min ':'')+(r?r+' s':'')};
+function vidHtml(){const full=isMember(),n=CONFIG.coach.name,max=full?SC.length:FREE,tot=SC.slice(0,max).reduce((a,_,i)=>a+prep(i).dur,0),real=full&&CONFIG.coach.video,ph=coachPhoto();
+const sub=(full?L('Full lesson','Leçon complète'):L(`Free preview (${FREE} of ${SC.length} steps)`,`Aperçu gratuit (${FREE} étapes sur ${SC.length})`))+' · '+L('about ','environ ')+fmtDur(tot);
+const head=`<button class="x" data-act="close" aria-label="${L('Close','Fermer')}">×</button><div class="ls-head"><div class="ls-av">${avatar()}</div><div><h3 id="dlgT">${L(`Coach ${n}: save money in 6 steps`,`${n}, votre coach : économiser en 6 étapes`)}</h3><p class="small">${sub}</p></div></div>`;
+if(real)return `<div class="dl">${head}<div class="stage"><video controls playsinline preload="metadata" ${ph?`poster="${ph}"`:''} src="${CONFIG.coach.video}"></video></div><ul class="tr">${SC.map((s,i)=>`<li><b>${i+1}. ${L(s.c[0],s.c[1])}</b><br>${L(s.x[0],s.x[1])}</li>`).join('')}</ul></div>`;
+return `<div class="dl">${head}<div class="stage" id="stage">${coachSVG('L','lesson')}</div><div class="capbox"><p id="cap"></p></div><div class="stepn"><span id="stepn"></span><span id="stept"></span></div>
+<div class="segs" role="group" aria-label="${L('Lesson steps','Étapes de la leçon')}">${SC.map((s,i)=>`<button class="sg${i>=max?' lk':''}" data-act="seg" data-i="${i}" aria-label="${L('Step','Étape')} ${i+1}: ${L(s.c[0],s.c[1])}"><i><b></b></i></button>`).join('')}</div>
+<div class="ctl"><button class="cb" data-act="prev" aria-label="${L('Previous step','Étape précédente')}">${IC.prev}</button><button class="cb pl" data-act="toggle" id="vplay"></button><button class="cb" data-act="next" aria-label="${L('Next step','Étape suivante')}">${IC.next}</button><button class="cb txt" data-act="speed" id="vspeed" aria-label="${L('Speed','Vitesse')}"></button><button class="cb txt" data-act="voice" id="vvoice" aria-pressed="${!!vs.voice}" ${VOK()?'':'disabled'} title="${VOK()?'':L('Voice is not available in this browser.','La voix n’est pas offerte dans ce navigateur.')}">${IC.vol} ${L('Voice','Voix')}</button></div>${HAS&&!hasAudio()?`<div class="vrow"><label for="vsel">${L('Léa’s voice','La voix de Léa')}</label><select id="vsel">${voiceOptions()}</select></div><p class="small vtip" id="vtip">${voiceTip()}</p>`:''}</div>`}
+let SID=0;const stopSpeech=()=>{vs.sid=++SID;clearTimeout(vs.bt);clearTimeout(vs.to);clearTimeout(vs.st);const a=vs.au;vs.au=null;if(a){a.onended=a.onerror=a.onplaying=a.onloadedmetadata=null;try{a.pause()}catch(e){}}if(HAS)try{speechSynthesis.cancel()}catch(e){}};
+const maxStep=()=>isMember()?SC.length:FREE;
+function mouth(){const s=$('Lsvg');if(!s)return;s.classList.add('mo');clearTimeout(vs.mt);vs.mt=setTimeout(()=>s.classList.remove('mo'),Math.max(70,150/vs.speed))}
+function point(){const a=$('Larm');if(!a)return;a.classList.add('pt');clearTimeout(vs.pt);vs.pt=setTimeout(()=>a.classList.remove('pt'),900)}
+function fireBeats(){const bd=$('Lbd');if(!bd)return;const f=(vs.wi+1)/vs.sc.w.length;let any=false;bd.querySelectorAll('.bt:not(.on)').forEach(e=>{if(+e.dataset.f<=f){e.classList.add('on');any=true}});if(any)point()}
+function paint(){const cap=$('cap');if(!cap)return;[...cap.children].forEach((w,k)=>{w.classList.toggle('on',k<=vs.wi);w.classList.toggle('cur',k===vs.wi)})}
+function bars(){const sg=document.querySelectorAll('.sg');sg.forEach((b,k)=>{b.classList.toggle('cur',k===vs.i);b.querySelector('b').style.width=(k<vs.i?100:k===vs.i?Math.min(100,vs.el/vs.sc.dur*100):0)+'%'})}
+function calcWi(){const x=vs.el-LEAD;let k=-1;for(let j=0;j<vs.sc.cum.length;j++){if(vs.sc.cum[j]<=x)k=j;else break}return k}
+function upd(){const wi=calcWi();if(wi!==vs.wi){const fwd=wi>vs.wi;vs.wi=wi;paint();if(fwd&&wi>=0)mouth();fireBeats()}bars()}
+function ctl(){const p=$('vplay');if(!p)return;const end=vs.i>=SC.length-1&&vs.el>=vs.sc.dur&&!vs.play;p.innerHTML=vs.play?IC.pause:end?IC.replay:IC.play;p.setAttribute('aria-label',vs.play?L('Pause','Pause'):end?L('Replay','Revoir'):L('Play','Lecture'));$('vspeed').textContent=(vs.speed+'').replace('.',lang==='fr'?',':'.')+'×';const v=$('vvoice');if(v)v.setAttribute('aria-pressed',String(!!vs.voice));const st=$('stage');if(st)st.classList.toggle('paused',!vs.play)}
+function loadScene(i){stopSpeech();const s=SC[i];vs.i=i;vs.sc=prep(i);vs.el=0;vs.wi=-1;vs.fin=false;vs.hold=false;vs.nob=false;vs.err=false;vs.gotB=false;
+$('Lbt').textContent=L(s.s[0],s.s[1]);const bd=$('Lbd');bd.innerHTML=BD[i]();bd.classList.remove('in');void bd.getBoundingClientRect();bd.classList.add('in');
+$('cap').innerHTML=vs.sc.w.map(x=>`<span class="w">${x}</span>`).join(' ');$('stepn').textContent=L('Step','Étape')+' '+(i+1)+' / '+SC.length;$('stept').textContent=L(s.c[0],s.c[1]);
+const lk=$('stage').querySelector('.lock');if(lk)lk.remove();vs.locked=false;upd();ctl();if(vs.play)begin()}
+function begin(){vs.last=performance.now();cancelAnimationFrame(vs.raf);vs.raf=requestAnimationFrame(tick);if(vs.voice&&VOK())speakFrom(0)}
+function tick(now){if(!vs.play||view!=='video'||!$('Lsvg'))return;const dt=Math.min(80,now-vs.last);vs.last=now;if(!vs.hold)vs.el+=dt*vs.speed*(vs.voice&&VOK()?SOFT:1);
+const au=vs.au;if(au&&au.duration>0&&!au.paused&&!vs.fin)vs.el=LEAD+Math.min(1,au.currentTime/au.duration)*vs.sc.total;
+const vb=vs.voice&&VOK()&&!vs.nob;if(vb&&!vs.fin)vs.el=Math.min(vs.el,LEAD+vs.sc.total-1);upd();
+const talking=vs.voice&&VOK()&&!vs.fin&&!vs.err;
+if(!vb&&vs.el>=vs.sc.dur&&(!talking||vs.el>=vs.sc.dur*1.8)){endScene();return}vs.raf=requestAnimationFrame(tick)}
+function speakFrom(k){if(!vs.voice||!VOK())return;stopSpeech();const u=audioURL(vs.i);if(u)playAudio(u,k);else speakSynth(k)}
+function finishVoice(sid){if(sid!==vs.sid)return;vs.fin=true;vs.el=Math.max(vs.el,LEAD+vs.sc.total);upd();vs.to=setTimeout(()=>{if(sid===vs.sid&&vs.play)endScene()},Math.max(250,500/vs.speed))}
+function playAudio(url,k){const sid=vs.sid,au=new Audio(),from=k>0?vs.sc.cum[k]/vs.sc.total:0;vs.au=au;vs.hold=true;vs.gotB=true;vs.nob=false;vs.fin=false;vs.err=false;
+vs.st=setTimeout(()=>{if(sid===vs.sid&&vs.hold){vs.hold=false;vs.nob=true;vs.err=true}},5000);
+const bad=()=>{if(sid!==vs.sid)return;clearTimeout(vs.st);vs.au=null;if(HAS)speakSynth(k);else{vs.hold=false;vs.nob=true;vs.err=true}};
+au.preload='auto';au.src=url;au.playbackRate=vs.speed;
+au.onloadedmetadata=()=>{if(sid===vs.sid&&from>0&&au.duration>0)try{au.currentTime=from*au.duration}catch(e){}};
+au.onplaying=()=>{if(sid!==vs.sid)return;clearTimeout(vs.st);if(vs.wi<0)vs.el=Math.max(vs.el,LEAD)};
+au.onended=()=>finishVoice(sid);au.onerror=bad;const p=au.play();if(p&&p.catch)p.catch(bad)}
+function speakSynth(k){if(!HAS||vs.dead){vs.hold=false;vs.nob=true;vs.err=true;return}const sid=vs.sid,words=vs.sc.w.slice(k),offs=[];let o=0;words.forEach(w=>{offs.push(o);o+=w.length+1});
+const u=new SpeechSynthesisUtterance(words.join(' '));applyVoice(u);vs.hold=true;vs.gotB=false;vs.nob=false;vs.fin=false;vs.err=false;
+vs.st=setTimeout(()=>{if(sid===vs.sid&&vs.hold){vs.hold=false;vs.nob=true;vs.err=true;vs.dead=true;if(!vs.toasted){vs.toasted=1;toast(L('No voice started on this device, so the captions play on their own.','Aucune voix ne s’est lancée sur cet appareil : les sous-titres défilent seuls.'))}}},2500);
+u.onstart=()=>{if(sid!==vs.sid)return;clearTimeout(vs.st);vs.err=false;vs.dead=false;vs.hold=false;if(vs.wi<0)vs.el=Math.max(vs.el,LEAD);vs.bt=setTimeout(()=>{if(sid===vs.sid&&!vs.gotB)vs.nob=true},1600)};
+u.onboundary=e=>{if(sid!==vs.sid||(e.name&&e.name!=='word'))return;vs.gotB=true;let j=0;for(let q=0;q<offs.length;q++){if(offs[q]<=e.charIndex)j=q;else break}vs.el=LEAD+vs.sc.cum[k+j]+1;upd()};
+u.onend=()=>finishVoice(sid);
+u.onerror=()=>{if(sid!==vs.sid)return;vs.nob=true;vs.err=true;vs.dead=true;vs.hold=false};
+try{speechSynthesis.speak(u)}catch(x){vs.nob=true;vs.err=true;vs.hold=false}}
+function endScene(){stopSpeech();cancelAnimationFrame(vs.raf);if(vs.i>=SC.length-1){vs.play=false;vs.el=vs.sc.dur;upd();ctl();if(!RM)confetti(40);return}go(vs.i+1)}
+function lockShow(){vs.play=false;vs.locked=true;stopSpeech();cancelAnimationFrame(vs.raf);const st=$('stage');if(!st)return;if(!st.querySelector('.lock'))st.insertAdjacentHTML('beforeend',fin(`<div class="lock">${IC.lock}<strong>${L('Unlock the full lesson','Déverrouillez la leçon complète')}</strong><span style="color:#cfe6d8">${L(`Steps ${FREE+1} to ${SC.length} are part of the Coach lesson.`,`Les étapes ${FREE+1} à ${SC.length} font partie de la leçon du coach.`)}</span><div class="actions"><button class="btn primary" data-act="buy" data-plan="coach">${L('See the plans','Voir les plans')}</button><button class="btn ghost" data-act="signin">${L('I already have access','J’ai déjà un accès')}</button></div></div>`));
+document.querySelectorAll('.sg').forEach((b,k)=>{b.classList.toggle('cur',false);if(k<FREE)b.querySelector('b').style.width='100%'});ctl()}
+function go(n){if(n<0)n=0;if(n>=SC.length)n=SC.length-1;if(n>=maxStep()){lockShow();return}loadScene(n)}
+function setPlay(b){vs.play=b;if(b){if(vs.locked)return;if(vs.i>=SC.length-1&&vs.el>=vs.sc.dur){loadScene(0);return}vs.last=performance.now();cancelAnimationFrame(vs.raf);vs.raf=requestAnimationFrame(tick);if(vs.voice&&VOK())speakFrom(Math.max(0,vs.wi))}else{cancelAnimationFrame(vs.raf);stopSpeech()}ctl()}
+function startLesson(){if(!$('Lsvg'))return;vs.speed=vs.speed||state.vp.speed||1;if(vs.voice===undefined)vs.voice=!!state.vp.voice&&VOK();vs.i=Math.min(vs.i||0,maxStep()-1);if(vs.play===undefined)vs.play=true;loadScene(vs.i)}
+function renderDlg(){if(!view)return;dlg.classList.toggle('wide',view==='video');$('dlgBody').innerHTML=fin(view==='checkout'?ckHtml():view==='signin'?siHtml():vidHtml());if(view==='checkout')pbUpdate();if(view==='video')startLesson()}
+function openDlg(v,o){stopSpeech();cancelAnimationFrame(vs.raf);view=v;vs=o||{};renderDlg();if(!dlg.open)dlg.showModal()}
+function closeDlg(){stopSpeech();cancelAnimationFrame(vs.raf);view=null;if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{stopSpeech();cancelAnimationFrame(vs.raf);view=null});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+dlg.addEventListener('keydown',e=>{if(view!=='video'||e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'){if(vs.i<SC.length-1)go(vs.i+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(vs.i-1);e.preventDefault()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&view==='video'&&vs.play)setPlay(false)});
+
+/* ---- Actions ---- */
+async function unlock(){const em=$('siE').value.trim().toLowerCase(),code=$('siC').value.trim().toUpperCase();if(!/^\S+@\S+\.\S+$/.test(em)||!code){toast(L('Enter your email and access code.','Entrez votre courriel et votre code d’accès.'));return}
+let plan=null;if(!hasLinks()&&code==='DEMO')plan='coach';else{try{const h=await sha256(em+'|'+code),f=CONFIG.codes.find(c=>c.h===h);if(f)plan=f.plan}catch(e){toast(L('This browser cannot verify codes.','Ce navigateur ne peut pas vérifier les codes.'));return}}
+if(!plan){toast(L('That email and code don’t match.','Ce courriel et ce code ne correspondent pas.'));return}
+state.member={email:em,plan,demo:!hasLinks()};persist();toast(L('Welcome! Your access is unlocked.','Bienvenue ! Votre accès est déverrouillé.'));renderNew();openDlg('video',{i:0,play:true});setTimeout(()=>confetti(70),380)}
+function checkoutGo(e){const em=($('em').value||'').trim(),pm=vs.pm||'card',c=state.cur,lk=linkFor(vs.plan,c,pm);if(!/^\S+@\S+\.\S+$/.test(em)){if(e)e.preventDefault();toast(L('Enter a valid email address.','Entrez une adresse courriel valide.'));$('em').focus();return}vs.em=em;
+if(lk){toast(L('Opening the secure payment page…','Ouverture de la page de paiement sécurisée…'));return}
+state.member={email:em,plan:vs.plan,demo:true};persist();toast(L('Demo purchase complete. No payment was taken.','Achat de démonstration terminé. Aucun paiement n’a été prélevé.'));renderNew();openDlg('video',{i:0,play:true});setTimeout(()=>confetti(70),380)}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,j=state.jar;
+if(a==='buy')openDlg('checkout',{plan:el.dataset.plan,pm:'card',em:state.member?state.member.email:''});
+else if(a==='cur'){state.cur=el.dataset.c;persist();renderNew()}
+else if(a==='close')closeDlg();else if(a==='go')checkoutGo(e);else if(a==='unlock')unlock();
+else if(a==='vid')openDlg('video',{i:0,play:true});else if(a==='signin')openDlg('signin');
+else if(a==='signout'){state.member=null;persist();renderNew();openDlg('signin')}
+else if(a==='toggle'){if(vs.locked)return;setPlay(!vs.play)}else if(a==='prev'){vs.locked=false;go(vs.i-1)}else if(a==='next'){if(vs.i<SC.length-1)go(vs.i+1)}else if(a==='seg'){go(+el.dataset.i)}
+else if(a==='speed'){vs.speed=SPEEDS[(SPEEDS.indexOf(vs.speed)+1)%SPEEDS.length]||1;state.vp.speed=vs.speed;persist();ctl();if(vs.play&&vs.voice&&VOK())speakFrom(Math.max(0,vs.wi))}
+else if(a==='voice'){if(!VOK()){toast(L('Voice is not available in this browser.','La voix n’est pas offerte dans ce navigateur.'));return}vs.voice=!vs.voice;state.vp.voice=vs.voice;persist();ctl();if(vs.play){if(vs.voice)speakFrom(Math.max(0,vs.wi));else{stopSpeech();vs.hold=false;vs.fin=false;vs.nob=false}}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='pb'){vs.pb=e.target.value;pbUpdate()}else if(e.target.id==='em')vs.em=e.target.value;else if(e.target.name==='pm'){vs.pm=e.target.value;renderDlg()}});
+document.addEventListener('change',e=>{if(e.target.id==='jgoal'){state.jar.goal=Math.max(1,+e.target.value||40);persist();renderGames()}else if(e.target.id==='jval'){state.jar.val=Math.max(0,+e.target.value||0);persist();renderGames()}});
+document.addEventListener('change',e=>{if(e.target.id!=='vsel')return;state.vp.v=state.vp.v||{};state.vp.v[lang]=e.target.value;state.vp.voice=true;persist();if(view==='video'){vs.voice=true;ctl()}
+const t=$('vtip');if(t)t.innerHTML=fin(voiceTip());
+if(view==='video'&&vs.play)speakFrom(Math.max(0,vs.wi));else if(HAS)try{stopSpeech();const n=CONFIG.coach.name,u=new SpeechSynthesisUtterance(L(`Hi! I’m ${n}. Let’s save some money together.`,`Bonjour ! Je suis ${n}. Économisons ensemble.`));applyVoice(u);speechSynthesis.speak(u)}catch(x){}});
+$('signin').onclick=()=>openDlg('signin');
+$('saveCheckout').onclick=()=>{const u=$('checkoutUrl').value.trim();if(!/^https:\/\/\S+/.test(u)){toast(t('Enter a valid HTTPS checkout URL.'));return}saved[$('ownerPlan').value]=u;try{localStorage.setItem('wlsl_links',JSON.stringify(saved))}catch(e){}toast(t('Checkout link saved in this browser. For launch, configure it in the deployed site too.'));renderNew()};
+$('coachPhoto').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,520/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);try{localPhoto=c.toDataURL('image/jpeg',.85);localStorage.setItem('wlsl_coachphoto',localPhoto)}catch(x){}renderNew();toast(L('Photo saved on this device.','Photo enregistrée sur cet appareil.'))};img.onerror=()=>toast(L('That file is not an image.','Ce fichier n’est pas une image.'));img.src=r.result};r.readAsDataURL(f)});
+$('coachPhotoClear').onclick=()=>{localPhoto='';try{localStorage.removeItem('wlsl_coachphoto')}catch(e){}$('coachPhoto').value='';renderNew();toast(L('Photo removed.','Photo retirée.'))};
+function renderNew(){renderAbout();renderGames();renderPlans();renderHead();renderCoach();if(view&&view!=='video')renderDlg()}
+const _refresh=refresh;refresh=function(){_refresh();renderNew();if(view==='video')renderDlg()};
+
+/* ---- life: header shadow, scroll reveals, active nav ---- */
+const hdr=document.querySelector('.top');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>8),{passive:true});
+if('IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.top nav a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','true')}}),{rootMargin:'-45% 0px -50% 0px'});
+['tools','challenge','games','coach','premium','about'].forEach(id=>{const el=$(id);if(el)so.observe(el)})}
+else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+$('year').textContent=new Date().getFullYear();applyLang(lang);
+</script>
+</body>
+</html>
