@@ -1991,9 +1991,11 @@ if(s==='error')return L('Could not save just now. We will try again.','Sauvegard
 function clSt(s){CL.st=s;const n=$('clSt');if(n)n.textContent=fin(clStTxt())}
 
 /* ---- sign in by emailed code ---- */
+/* where the email link must bring the person back to: this very page (without #hash or ?query). Without it Supabase falls back to the site root, which does not exist on a GitHub Pages project site (404). */
+function clBack(){try{return location.origin+location.pathname}catch(e){return ''}}
 async function clSend(){const em=String(CL.em||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){clMsg(L('Enter a valid email address.','Entrez une adresse courriel valide.'),1);return}
 if(CL.busy)return;CL.busy=true;clMsg(L('Sending…','Envoi…'));
-try{await clFetch('/auth/v1/otp',{m:'POST',b:{email:em,create_user:true}});CL.em=em;CL.step='code';CL.cool=Date.now()+30000;CL.busy=false;clMsg(L('Email sent. Check your inbox and your spam folder.','Courriel envoyé. Vérifiez votre boîte de réception et votre dossier des pourriels.'));renderDlg();setTimeout(()=>{const i=$('clC');if(i)i.focus()},60)}
+try{await clFetch('/auth/v1/otp?redirect_to='+encodeURIComponent(clBack()),{m:'POST',b:{email:em,create_user:true}});CL.em=em;CL.step='code';CL.cool=Date.now()+30000;CL.busy=false;clMsg(L('Email sent. Check your inbox and your spam folder.','Courriel envoyé. Vérifiez votre boîte de réception et votre dossier des pourriels.'));renderDlg();setTimeout(()=>{const i=$('clC');if(i)i.focus()},60)}
 catch(e){CL.busy=false;clMsg(e.status===429?L('Too many emails were sent just now. Wait a minute and try again.','Trop de courriels ont été envoyés à l’instant. Attendez une minute et réessayez.'):L('We could not send the code. Check the address and try again.','Nous n’avons pas pu envoyer le code. Vérifiez l’adresse et réessayez.'),1)}}
 async function clVerify(){const tok=String(CL.code||'').replace(/\s+/g,'');if(!/^\d{6,10}$/.test(tok)){clMsg(L('Enter the code from your email (digits only).','Entrez le code reçu par courriel (chiffres seulement).'),1);return}
 if(CL.busy)return;CL.busy=true;clMsg(L('Checking…','Vérification…'));
