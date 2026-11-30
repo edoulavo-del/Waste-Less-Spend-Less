@@ -1,5 +1,5 @@
-/* Service worker: lets the site open without internet and keeps pages fresh when online. Version 8590bad57e */
-const V='wlsl-8590bad57e',CORE=["./", "index.html", "tools.html", "challenge.html", "games.html", "collection.html", "coach.html", "premium.html", "about.html", "manifest.webmanifest", "config.js", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon.svg", "icons/apple-touch-icon.png"];
+/* Service worker: lets the site open without internet and keeps pages fresh when online. Version 5feed2ae70 */
+const V='wlsl-5feed2ae70',CORE=["./", "index.html", "tools.html", "challenge.html", "games.html", "collection.html", "coach.html", "premium.html", "about.html", "manifest.webmanifest", "config.js", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon.svg", "icons/apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('wlsl-')&&k!==V&&k!=='wlsl-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const FONTS=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;

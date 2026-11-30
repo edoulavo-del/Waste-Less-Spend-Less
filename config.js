@@ -10,5 +10,6 @@ window.WLSL_CONFIG={
     pack40: {CAD:'https://buy.stripe.com/test_6oU9AUbZ8a2D8klbszbwk04', USD:''}    /* Mega spin pack (40 spins) */
   },
   /* Accounts and cloud save (optional). Fill both to turn them on. See SETUP.md, step 2. */
-  cloud:{url:'https://epagqkgjpgybniabdqni.supabase.co', anonKey:'sb_publishable_R2EwZMExkHyXNua0SkSoMw_xh0IwTL6'}
+  /* google:true shows a "Continue with Google" button. Turn it on only after Google is enabled in Supabase (SETUP.md, step 3a). */
+  cloud:{url:'https://epagqkgjpgybniabdqni.supabase.co', anonKey:'sb_publishable_R2EwZMExkHyXNua0SkSoMw_xh0IwTL6', google:true}
 };

@@ -59,6 +59,18 @@ Then open `config.js` on GitHub (click the file, then the pencil icon) and paste
    ```
    Never paste a **secret** key (`sb_secret_…`) or the **service_role** key anywhere in the site.
 
+### Step 3a (optional, free, no domain needed): the "Continue with Google" button
+
+Use this when you do not have your own email service yet, or as a second way to sign in. Nobody receives an email: Google confirms who the person is.
+
+1. Go to **console.cloud.google.com** (signed in with your Google account). Create a **New project**, then open **Google Auth Platform → Get started**. Fill in the app name (people see it when signing in), your email as support and contact email, choose **External**, accept Google's data policy and press **Create**.
+2. Open **Google Auth Platform → Clients → Create client**. Type **Web application**, any name, and under **Authorized redirect URIs** paste the **Callback URL** shown in Supabase under **Authentication → Sign In / Providers → Google** (it ends in `/auth/v1/callback`). Create it. Google shows a **Client ID** and a **Client secret**. The secret is shown only once; if you lose it, open the client, press the **ⓘ** (Additional information) icon and use **Add secret**.
+3. In Supabase, open **Authentication → Sign In / Providers → Google**, turn **Enable Sign in with Google** on, paste the **Client ID** and the **Client secret**, and press **Save**.
+4. In Google, open **Google Auth Platform → Audience** and press **Publish app**, so anyone with a Google account can sign in (not only the test users you list).
+5. In `config.js`, set `google:true` inside `cloud:{…}` and commit. A "Continue with Google" button now appears in the sign-in window.
+
+The secret never goes in `config.js` or anywhere in this repository.
+
 At this point sign-in and saved progress work. Test it: open the site, press **Sign in**, enter your email, then tap the link (or enter the code) in the email you receive.
 
 ## Step 4. Deploy the payment confirmation function
