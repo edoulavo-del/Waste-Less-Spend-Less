@@ -50,7 +50,7 @@ Then open `config.js` on GitHub (click the file, then the pencil icon) and paste
    <p style="font-size:28px;letter-spacing:4px"><strong>{{ .Token }}</strong></p>
    <p>It works once and expires soon. If you did not ask for it, ignore this email.</p>
    ```
-5. Open **Authentication → URL Configuration** and set **Site URL** to your site address from the top of this page.
+5. Open **Authentication → URL Configuration**. Set **Site URL** to your site address from the top of this page (including the folder name, for example `https://NAME.github.io/REPO-NAME/`; the letters must match exactly, capitals included). Then press **Add URL** under **Redirect URLs** and add the same address followed by `**`, for example `https://NAME.github.io/REPO-NAME/**`, and save. Without this, a tap on the emailed link can land on a "404" page.
 6. **Required for real customers:** Supabase's built-in email sender only emails people who are members of your Supabase organization, and only a couple of emails per hour. That is enough for you to test, but not for customers. Under **Authentication → Emails → SMTP Settings**, connect a sending service (for example Brevo or Resend) so sign-in emails reach anyone. You will need to verify a sender address (or a domain) with that service.
 7. Open **Project Settings → API Keys**. Copy the **Project URL** (it is on the home page of the project, `https://….supabase.co`) and the **Publishable key** (starts with `sb_publishable_`; it is meant to be public). Paste them into `config.js`:
 
@@ -66,7 +66,7 @@ At this point sign-in and saved progress work. Test it: open the site, press **S
 This is what lets the site add spins and unlock plans **only after Stripe confirms the payment**.
 
 1. In Supabase open **Edge Functions → Deploy a new function → Via Editor**. Name it exactly `stripe-webhook`. Paste the whole content of `backend/supabase/functions/stripe-webhook/index.ts` and deploy.
-2. Open the function's **Settings** and turn **Verify JWT with legacy secret** **off**, then press **Save changes** (Stripe cannot send a Supabase login). Everything else stays on.
+2. Open the function's **Settings** and turn **Verify JWT with legacy secret** **off**, then press **Save changes** (Stripe cannot send a Supabase login). Everything else stays on. (The function reads Supabase's new secret key, `SUPABASE_SECRET_KEYS`, which Supabase supplies automatically; it falls back to the old `service_role` key only while a project still has one. Supabase retires the old keys in early 2027, so keep this version of the function.)
 3. Open **Edge Functions → Secrets** and add two secrets:
    - `PRODUCT_MAP`: tells the function which Payment Link is which product. In Stripe, open each payment link; its address ends with `plink_...`. Write:
      ```json

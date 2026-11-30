@@ -10,7 +10,8 @@
 //   STRIPE_WEBHOOK_SECRET   the "whsec_..." signing secret of this webhook in Stripe
 //   PRODUCT_MAP             JSON that says which Payment Link is which product, for example
 //                           {"plink_AAA":"pack5","plink_BBB":"pack15","plink_CCC":"pack40","plink_DDD":"coach","plink_EEE":"toolkit"}
-//   SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are filled in by Supabase automatically.
+//   SUPABASE_URL and SUPABASE_SECRET_KEYS are filled in by Supabase automatically
+//   (the old SUPABASE_SERVICE_ROLE_KEY is still used as a fallback until Supabase retires it in 2027).
 //
 // Deploy with:  supabase functions deploy stripe-webhook --no-verify-jwt
 
@@ -34,12 +35,26 @@ async function validSignature(raw: string, header: string, secret: string): Prom
   return sigs.some((s) => s.length === mine.length && [...s].reduce((d, c, i) => d | (c.charCodeAt(0) ^ mine.charCodeAt(i)), 0) === 0);
 }
 
+// The database "master key". Supabase's new secret keys ("sb_secret_...") arrive in SUPABASE_SECRET_KEYS
+// (a JSON list of named keys, the first one is called "default"). The old service_role key is only
+// used as a fallback while a project still has it.
+function adminKey(): string {
+  try {
+    const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    const k = keys.default ?? Object.values(keys)[0];
+    if (typeof k === "string" && k) return k;
+  } catch { /* fall back to the old key */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+}
+
 async function db(path: string, init: RequestInit): Promise<Response> {
   const url = Deno.env.get("SUPABASE_URL")!;
-  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const key = adminKey();
+  // New secret keys go in the "apikey" header only; the old JWT-style key also goes in Authorization.
+  const auth: Record<string, string> = key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {};
   return await fetch(`${url}/rest/v1/${path}`, {
     ...init,
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(init.headers || {}) },
+    headers: { apikey: key, ...auth, "Content-Type": "application/json", ...(init.headers || {}) },
   });
 }
 
