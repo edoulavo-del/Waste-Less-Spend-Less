@@ -42,7 +42,7 @@ Then open `config.js` on GitHub (click the file, then the pencil icon) and paste
 1. Go to **supabase.com**, create a free account, then **New project**. Pick a strong database password (you will not need it again) and a region close to your visitors (for Canada: **Canada (Central)** if offered).
 2. Open **SQL Editor → New query**. Open the file `backend/supabase/schema.sql` from this repository, copy everything, paste it, and press **Run**. It should say "Success".
 3. Open **Authentication → Sign In / Providers** and make sure **Email** is on. Leave "Allow new users to sign up" on.
-4. Open **Authentication → Email Templates**. There are two templates that matter: **Confirm signup** and **Magic Link**. In **both**, replace the body with the text below, so the email shows a code instead of a link:
+4. **Sign-in emails.** Supabase's built-in email sender can only use its default email, which contains a **link** (no code). The site accepts that link: the person taps it and is signed in. To show a **code** instead (better for a site installed on a phone's home screen), first connect your own sender (item 6 below). Then open **Authentication → Emails → Templates**, and in both **Confirm sign up** and **Magic link or OTP** replace the body with:
 
    ```html
    <h2>Your sign-in code</h2>
@@ -50,34 +50,34 @@ Then open `config.js` on GitHub (click the file, then the pencil icon) and paste
    <p style="font-size:28px;letter-spacing:4px"><strong>{{ .Token }}</strong></p>
    <p>It works once and expires soon. If you did not ask for it, ignore this email.</p>
    ```
-   (A code works better than a link when the site is installed on a phone's home screen.)
 5. Open **Authentication → URL Configuration** and set **Site URL** to your site address from the top of this page.
-6. **Important for real use:** Supabase's built-in email sender is only for testing and allows very few emails per hour. Under **Authentication → Emails → SMTP Settings**, connect a free sending service (for example Resend or Brevo) so sign-in codes always arrive.
-7. Open **Project Settings → API**. Copy the **Project URL** and the **anon public** key (it is meant to be public). Paste them into `config.js`:
+6. **Required for real customers:** Supabase's built-in email sender only emails people who are members of your Supabase organization, and only a couple of emails per hour. That is enough for you to test, but not for customers. Under **Authentication → Emails → SMTP Settings**, connect a sending service (for example Brevo or Resend) so sign-in emails reach anyone. You will need to verify a sender address (or a domain) with that service.
+7. Open **Project Settings → API Keys**. Copy the **Project URL** (it is on the home page of the project, `https://….supabase.co`) and the **Publishable key** (starts with `sb_publishable_`; it is meant to be public). Paste them into `config.js`:
 
    ```js
    cloud:{url:'https://YOUR-PROJECT.supabase.co', anonKey:'YOUR-ANON-KEY'}
    ```
-   Never paste the **service_role** key anywhere in the site.
+   Never paste a **secret** key (`sb_secret_…`) or the **service_role** key anywhere in the site.
 
-At this point sign-in and saved progress work. Test it: open the site, press **Sign in**, enter your email, enter the code you receive.
+At this point sign-in and saved progress work. Test it: open the site, press **Sign in**, enter your email, then tap the link (or enter the code) in the email you receive.
 
 ## Step 4. Deploy the payment confirmation function
 
 This is what lets the site add spins and unlock plans **only after Stripe confirms the payment**.
 
 1. In Supabase open **Edge Functions → Deploy a new function → Via Editor**. Name it exactly `stripe-webhook`. Paste the whole content of `backend/supabase/functions/stripe-webhook/index.ts` and deploy.
-2. Open the function's **Settings** and turn **Verify JWT** **off** (Stripe cannot send a Supabase login). Everything else stays on.
+2. Open the function's **Settings** and turn **Verify JWT with legacy secret** **off**, then press **Save changes** (Stripe cannot send a Supabase login). Everything else stays on.
 3. Open **Edge Functions → Secrets** and add two secrets:
    - `PRODUCT_MAP`: tells the function which Payment Link is which product. In Stripe, open each payment link; its address ends with `plink_...`. Write:
      ```json
      {"plink_AAA":"pack5","plink_BBB":"pack15","plink_CCC":"pack40","plink_DDD":"coach","plink_EEE":"toolkit"}
      ```
    - `STRIPE_WEBHOOK_SECRET`: you get this in the next step.
-4. In Stripe open **Developers → Webhooks → Add endpoint**:
-   - **Endpoint URL**: `https://YOUR-PROJECT.supabase.co/functions/v1/stripe-webhook`
-   - **Events**: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded`
-   - After creating it, click **Reveal** under **Signing secret** (it starts with `whsec_`), and paste it as the `STRIPE_WEBHOOK_SECRET` secret in Supabase.
+4. In Stripe open **Developers → Workbench → Webhooks → Add destination**:
+   - **Events from**: *Your account*. **Payload style**: *Snapshot* (not Thin).
+   - **Events**: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` (use the **All events** tab to find them).
+   - **Destination type**: *Webhook endpoint*. **Endpoint URL**: `https://YOUR-PROJECT.supabase.co/functions/v1/stripe-webhook`
+   - After creating it, press the eye icon under **Signing secret** (it starts with `whsec_`), copy it, and paste it as the `STRIPE_WEBHOOK_SECRET` secret in Supabase.
 
 ## Step 5. Test with fake money
 

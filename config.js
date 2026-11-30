@@ -10,5 +10,5 @@ window.WLSL_CONFIG={
     pack40: {CAD:'https://buy.stripe.com/test_6oU9AUbZ8a2D8klbszbwk04', USD:''}    /* Mega spin pack (40 spins) */
   },
   /* Accounts and cloud save (optional). Fill both to turn them on. See SETUP.md, step 2. */
-  cloud:{url:'', anonKey:''}
+  cloud:{url:'https://epagqkgjpgybniabdqni.supabase.co', anonKey:'sb_publishable_R2EwZMExkHyXNua0SkSoMw_xh0IwTL6'}
 };
