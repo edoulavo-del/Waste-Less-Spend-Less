@@ -1,0 +1,108 @@
+# Setup guide: put the site online, then turn on accounts and safe payments
+
+You do **not** need to be a developer. Every step below is clicking and pasting. Do them in order, and stop at any point: the site keeps working in "demo mode" until each piece is filled in.
+
+Your site address will be: `https://edoulavo-del.github.io/Waste-Less-Spend-Less/`
+
+| What | Needed for | Cost |
+|---|---|---|
+| **Step 1** GitHub Pages | The site being online with real page addresses | Free |
+| **Step 2** Stripe payment links | Taking real payments | Stripe's fee on each sale |
+| **Step 3** Supabase project | Sign-in, saved progress on every device, checked purchases | Free plan is enough to start |
+| **Step 4** Payment confirmation function | Adding spins and access only after Stripe confirms the payment | Free |
+
+Steps 3 and 4 are optional. Without them, the site still works, and spin packs are added when the buyer comes back from the payment page on the same device (the older, less safe way).
+
+---
+
+## Step 1. Publish the site (GitHub Pages)
+
+1. Open your repository on GitHub, then **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
+3. Wait about a minute and open the site address above.
+
+## Step 2. Create your Stripe payment links
+
+In Stripe, go to **Payment Links → New** and create five links (start in **Test mode**; see Step 6):
+
+| Product | Suggested price (before 15% tax) | After payment, send the buyer to |
+|---|---|---|
+| Coach plan | 9.99 CAD | `https://edoulavo-del.github.io/Waste-Less-Spend-Less/premium.html#paid-coach` |
+| Family Savings Toolkit | 19.99 CAD | `https://edoulavo-del.github.io/Waste-Less-Spend-Less/premium.html#paid-toolkit` |
+| Mini pack (5 spins) | 1.99 CAD | `https://edoulavo-del.github.io/Waste-Less-Spend-Less/collection.html#paid-pack5` |
+| Family pack (15 spins) | 4.99 CAD | `https://edoulavo-del.github.io/Waste-Less-Spend-Less/collection.html#paid-pack15` |
+| Mega pack (40 spins) | 9.99 CAD | `https://edoulavo-del.github.io/Waste-Less-Spend-Less/collection.html#paid-pack40` |
+
+For each link: turn on **Collect tax automatically** (or add your tax rate), and under **After payment** choose **Don't show confirmation page → Redirect customers to your website** and paste the address from the table.
+
+Then open `config.js` on GitHub (click the file, then the pencil icon) and paste each link between the quotes, for example `pack5: {CAD:'https://buy.stripe.com/xxxx', USD:''}`. Save ("Commit changes"). The site updates within a minute.
+
+## Step 3. Create your Supabase project (accounts and saved progress)
+
+1. Go to **supabase.com**, create a free account, then **New project**. Pick a strong database password (you will not need it again) and a region close to your visitors (for Canada: **Canada (Central)** if offered).
+2. Open **SQL Editor → New query**. Open the file `backend/supabase/schema.sql` from this repository, copy everything, paste it, and press **Run**. It should say "Success".
+3. Open **Authentication → Sign In / Providers** and make sure **Email** is on. Leave "Allow new users to sign up" on.
+4. Open **Authentication → Email Templates**. There are two templates that matter: **Confirm signup** and **Magic Link**. In **both**, replace the body with the text below, so the email shows a code instead of a link:
+
+   ```html
+   <h2>Your sign-in code</h2>
+   <p>Enter this code on the Waste Less. Spend Less. site:</p>
+   <p style="font-size:28px;letter-spacing:4px"><strong>{{ .Token }}</strong></p>
+   <p>It works once and expires soon. If you did not ask for it, ignore this email.</p>
+   ```
+   (A code works better than a link when the site is installed on a phone's home screen.)
+5. Open **Authentication → URL Configuration** and set **Site URL** to your site address from the top of this page.
+6. **Important for real use:** Supabase's built-in email sender is only for testing and allows very few emails per hour. Under **Authentication → Emails → SMTP Settings**, connect a free sending service (for example Resend or Brevo) so sign-in codes always arrive.
+7. Open **Project Settings → API**. Copy the **Project URL** and the **anon public** key (it is meant to be public). Paste them into `config.js`:
+
+   ```js
+   cloud:{url:'https://YOUR-PROJECT.supabase.co', anonKey:'YOUR-ANON-KEY'}
+   ```
+   Never paste the **service_role** key anywhere in the site.
+
+At this point sign-in and saved progress work. Test it: open the site, press **Sign in**, enter your email, enter the code you receive.
+
+## Step 4. Deploy the payment confirmation function
+
+This is what lets the site add spins and unlock plans **only after Stripe confirms the payment**.
+
+1. In Supabase open **Edge Functions → Deploy a new function → Via Editor**. Name it exactly `stripe-webhook`. Paste the whole content of `backend/supabase/functions/stripe-webhook/index.ts` and deploy.
+2. Open the function's **Settings** and turn **Verify JWT** **off** (Stripe cannot send a Supabase login). Everything else stays on.
+3. Open **Edge Functions → Secrets** and add two secrets:
+   - `PRODUCT_MAP`: tells the function which Payment Link is which product. In Stripe, open each payment link; its address ends with `plink_...`. Write:
+     ```json
+     {"plink_AAA":"pack5","plink_BBB":"pack15","plink_CCC":"pack40","plink_DDD":"coach","plink_EEE":"toolkit"}
+     ```
+   - `STRIPE_WEBHOOK_SECRET`: you get this in the next step.
+4. In Stripe open **Developers → Webhooks → Add endpoint**:
+   - **Endpoint URL**: `https://YOUR-PROJECT.supabase.co/functions/v1/stripe-webhook`
+   - **Events**: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded`
+   - After creating it, click **Reveal** under **Signing secret** (it starts with `whsec_`), and paste it as the `STRIPE_WEBHOOK_SECRET` secret in Supabase.
+
+## Step 5. Test with fake money
+
+Keep Stripe in **Test mode**. On the site: sign in, open the Collection, choose **Mini pack**, answer the grown-up question, pay with test card `4242 4242 4242 4242` (any future date, any code). You come back to the site, it says "Confirming your payment…", and 5 spins appear. A second tab with the same account gets them too.
+
+If nothing happens: in Stripe, **Developers → Webhooks →** your endpoint shows whether Stripe's message was delivered. In Supabase, **Edge Functions → stripe-webhook → Logs** shows what the function said.
+
+## Step 6. Go live
+
+Repeat Step 2 (the five links), the webhook in Step 4 and the `PRODUCT_MAP` / `STRIPE_WEBHOOK_SECRET` secrets with Stripe's **Live mode**, then put the live links in `config.js`. Make one small real purchase yourself and refund it from Stripe to check the whole path. A full refund marks the purchase as refunded and removes plan access at the next sync. **Spins already added are not taken back automatically**; handle refunds of used spins by hand as your refund policy describes.
+
+---
+
+## What this protects, and what it does not (please read)
+
+- **Protected:** payments are matched to a signed-in account only after Stripe's confirmed message, each purchase is credited once, and a visitor cannot add paid spins just by opening a web address.
+- **Not protected:** progress and spin balances live in the browser and are copied to the cloud. A technically skilled person can change their own save. That is fine for a fun collection that has no cash value, but it is why the spins are described as virtual items.
+- **Paid lessons are not locked away.** The coach lesson is part of the page itself. The sign-in decides what the page shows, but a determined person can read the code. For real protection you would host the paid content behind a server.
+- **Daily-spin reminders** (a notification when the free spin is ready) need a server that sends push messages. They are not part of this version. The app icon shows a badge on supported phones.
+- **Supabase free projects pause** after a week without visitors. The next visit may need you to press "Restore project" in Supabase. Sign-in and saving fail quietly until then; the site itself keeps working.
+
+## Privacy and legal
+
+The privacy policy and terms already describe optional accounts, Supabase and Stripe. Have a lawyer review them, and the points about children, random rewards, and (if you sell to Quebec) Quebec's rules, before launch. If you collect email addresses from Canadian visitors for anything beyond sign-in codes and receipts (a newsletter, for example), you need separate consent.
+
+## Deleting data
+
+A signed-in person can delete their account from the sign-in window (**Sign in → Delete my account**). It removes their login and cloud save. Purchase rows stay, without the link to the person, for your tax records. To remove everything for someone yourself: Supabase **Authentication → Users → delete**, then delete their rows in **Table Editor → purchases** if the law allows.

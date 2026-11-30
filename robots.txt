@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /backend/
+
+Sitemap: https://edoulavo-del.github.io/Waste-Less-Spend-Less/sitemap.xml
